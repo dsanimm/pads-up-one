@@ -4,19 +4,19 @@
  "nets": 15,
  "wires": 15,
  "joints": 51,
- "wire_m": 2.17,
- "pegs": 39,
- "pegs_used": 39,
- "tray_cm3": 71.1,
- "lid_cm3": 43.6,
+ "wire_m": 1.84,
+ "pegs": 34,
+ "pegs_used": 34,
+ "tray_cm3": 71.0,
+ "lid_cm3": 43.4,
  "lid_rib_gaps_mm": [
   40,
-  30,
-  39
+  40,
+  37
  ],
  "weakest_foot": {
   "tray": null,
-  "lid": 3.37
+  "lid": 2.36
  },
- "lid_gap_mm": 0.3
+ "lid_gap_mm": 0.37
 }

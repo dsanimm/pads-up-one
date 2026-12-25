@@ -14,7 +14,7 @@ def run(text=None, pegs=PEGS, prod=PROD): c, s = T.parse(text or JOB); return T.
 def codes(t): return {e["code"] for e in t.fail.values()}
 
 WANT = {  # fault: at least one of these codes must appear in every variant
- "shift_joint": {"miss", "wire_off", "shorts"}, "wrong_pad": {"wire_off", "open"}, "drop_joint": {"missing", "no_wire", "first_joint"}, "swap_side": {"wire_off"},
+ "no_expect": {"shorts_expect"}, "shift_joint": {"miss", "wire_off", "shorts"}, "wrong_pad": {"wire_off", "open"}, "drop_joint": {"missing", "no_wire", "first_joint"}, "swap_side": {"wire_off"},
  "skip_snip": {"travel_attached", "snip"}, "through_peg": {"peg_cap"}, "through_joint": {"foreign_joint", "hot_wire"}, "wrong_post": {"shorts", "wire_off"},
  "swap_parts": {"wrong_part"}, "power_early": {"power_untested"}, "pick_attached": {"attached_tool"}, "clean_attached": {"attached_tool"},
  "cell_hot": {"cell_hot"}, "cell_early": {"cell_order"}, "no_vacuum": {"pick", "part_missing"}, "rotated_part": {"pose"}, "low_travel": {"collision"},
@@ -71,6 +71,8 @@ class Special(unittest.TestCase):
     def test_rock_in_the_air(self): self.assertIn("rock", codes(self.sub("TOOL_DOWN TOOL=needle", "TOOL_DOWN TOOL=needle\nNEEDLE_SIDE SIDE=R\nNEEDLE_SIDE SIDE=L")))
     def test_tail_too_short(self): self.assertIn("no_wire", codes(self.sub("TOOL_DOWN TOOL=needle", "TOOL_DOWN TOOL=needle\nWIRE_FEED LEN=-1")))
     def test_joint_height(self): self.assertIn("joint_z", codes(self.sub("G1 Z7.400 F600\nALIGN", "G1 Z8.300 F600\nALIGN")))
+    def test_expect_wrong_value(self): self.assertIn("shorts_expect", codes(self.sub("EXPECT=A:VCC:100", "EXPECT=A:VCC:10")))
+    def test_expect_nothing_there(self): self.assertIn("shorts_expect", codes(self.sub("EXPECT=A:VCC:100", "EXPECT=A:VCC:100,GND:K:4")))
     def test_wrong_stock(self): self.assertIn("wrong_part", codes(self.sub("REF=D1 TYPE=LED1206", "REF=D1 TYPE=PTC1206")))
     def test_same_type_other_value(self): self.assertIn("wrong_part", codes(run(JOB.replace("REF=R1 ", "REF=Q ").replace("REF=R2 ", "REF=R1 ").replace("REF=Q ", "REF=R2 "))))
     def test_slot_out_of_reach(self): self.assertIn("table_reach", codes(self.sub("SLOT 3 X=350", "SLOT 3 X=320")))

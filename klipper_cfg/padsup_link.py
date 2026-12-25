@@ -603,14 +603,22 @@ class PadsupLink:
             self._fail(gcmd, gcmd.get_command(), r)
         return r['ok']
     def cmd_comb_shorts(self, gcmd):
-        wires, = self._need(gcmd, self._args(gcmd), 'WIRES')
+        a = self._args(gcmd)
+        wires, = self._need(gcmd, a, 'WIRES')
         self._guard(gcmd, power_off=True)
         nets = {}
         for w in wires.split(','):
             w = w.strip()
             if w:
                 nets.setdefault(w.split('#')[0], []).append(self._post(gcmd, w))
-        self._simple(gcmd, 60., cmd='shorts', groups=list(nets.values()))
+        expect = []                     # fuses and low resistors between two nets, net:net:ohm,... : every post of one to every post of the other
+        for e in filter(None, a.get('EXPECT', '').split(',')):
+            try:
+                m, n, ohm = e.split(':')
+                expect += [[p, q, float(ohm)] for p in nets[m] for q in nets[n]]
+            except (KeyError, ValueError):
+                raise gcmd.error("COMB_SHORTS: bad EXPECT=%s, needs net:net:ohm with both nets in WIRES" % (e,))
+        self._simple(gcmd, 60., cmd='shorts', groups=list(nets.values()), expect=expect)
     def cmd_comb_open(self, gcmd):
         # For COMB_CHECK. J also reads every post against itself, so that a dead meter does not look like an empty strip.
         # A strip that is not clipped in reads open too: the camera sees that, and the first post joint

@@ -1,5 +1,6 @@
 """python -m pytest tests, or python tests/test_vision.py. All pictures are synthetic (render.py): passing says the program does what it should on drawings, not on photos."""
 import math, os, sys, unittest
+os.environ.setdefault("VISION_FIXTURES", "fixtures_c")          # the jobs in ../jobs, copied by make_fixtures.py c. fixtures/ holds revision B jobs, made with the old, mirrored pin table
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import numpy as np, cv2
 import look as L, render as V, cases as C

@@ -30,11 +30,14 @@ class Sim:
         s.flick = (r.uniform(.2, 1) * min(s.tb, 1.5), r.expovariate(1000 / A['flicker_ms'])) if r.random() < A['flicker_p'] else (9e9, 0)
         s.ron = [r.uniform(*A['mux_ohm']) for _ in range(2)]; s.leak = r.uniform(0, A['leak_A']) if leak is None else leak; s.ph = r.uniform(0, 6.28); s.fm = 50 + r.uniform(-1, 1) * A['mains_err_hz']
         s.r1 = r.gauss(0, .0005); s.off = {c: r.gauss(0, A['ads_offset_V']) for c in ('I', 'S', 'D', 'TIP')}; s.rail = r.gauss(1, .01); s.thermo = r.uniform(0, .005)
-        s.tug = None; s.spike = None; s.pwr = None; s.load = 0.0; s.res = {}; s.dead = set(); s.cap_uf = {}; s.vc = 0.0; s.vt = 0.0; s.tc_v = None; s.dead_heater = False; s.pump = None; s.log = []
+        s.tug = None; s.spike = None; s.pwr = None; s.load = 0.0; s.res = {}; s.dead = set(); s.cap_uf = {}; s.cap_new = {}; s.vc = 0.0; s.vt = 0.0; s.tc_v = None; s.dead_heater = False; s.pump = None; s.log = []
         s.tau = logn(r, A['tau_s'], .3)
     # ---- time ----
     def now(s): return int(s.t)
     def _adv(s, ms):
+        if s.cap_new and s.joined():                    # cap_new: what the part under the iron adds once it is joined
+            for k, u in s.cap_new.items(): s.cap_uf[k] = s.cap_uf.get(k, 0) + u
+            s.cap_new = {}
         if s.cap_uf: s._capstep(ms)
         s.t += ms
     def sleep(s, ms): s._adv(ms)

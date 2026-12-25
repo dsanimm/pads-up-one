@@ -38,6 +38,7 @@ class Product:
         if s.H < R.DECK_Z+R.WALL_ABOVE+R.LID_TOP+.3: e.append(f"height {s.H} leaves no room for the lid over the walls: at least {R.DECK_Z+R.WALL_ABOVE+R.LID_TOP+.4:.0f}")
         if len(s.nets) > R.COMB_N: e.append("more nets than comb posts")
         if s.spec.get("volts", 5) > R.MAX_V: e.append("over 24 V")
+        elif s.spec.get("volts", 5) != R.TEST_V: e.append(f"volts must be {R.TEST_V}: the tester has no other supply")
         P = [q for q in s.pads.values() if q.net]
         for q in P:
             if q.y-R.WALL_T < R.FRONT_CLEAR: e.append(f"{q.key}: {q.y-R.WALL_T:.1f} mm from the front wall, iron needs {R.FRONT_CLEAR}")

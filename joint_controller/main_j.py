@@ -177,10 +177,11 @@ class App:
             if q.get('cls') == 'post': s.parts.pop(q['post'], None)
             if not q.get('retry'): s.base.pop(q.get('j'), None)
             if chk.get('k') == 'd' and not q.get('retry'): s._run(q, C.g_baseline(chk['gnd'], q['post']), s._start_joint)
+            elif chk.get('k') == 'c' and not q.get('retry'): s._run(q, C.g_capbase(q['post'], chk), s._start_joint)
             else: s._start_joint(q, None)
         elif c == 'verify':
             b = s.base.get(q.get('j')); cool = q.get('cool', 5000)
-            if b: b['age'] = now + cool - b['t']
+            if b and 't' in b: b['age'] = now + cool - b['t']
             chk = q.setdefault('chk', {}); known = s.parts.get(q['post'], set())
             if chk.get('k') == 'd' and 'n' not in chk: chk['n'] = len([x for x in known if x != q.get('j')])
             s._run(q, C.g_verify(q['post'], chk, b, cool), s._done_check)

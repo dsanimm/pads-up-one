@@ -979,6 +979,20 @@ class Twin:
         L += [w["name"] for w in s.wires if w["name"].split("#")[0] in L]
         for w in s.wires:
             if w["name"] in L or "ALL" in map(str.upper, L): s.tested[id(w)] = s.i
+        # what the meter will really read: a soldered part of under 200 ohm between two nets looks like a leak or a solder bridge unless the job says what to expect
+        got = {}; u = s.netlist(); ends = {u.find(k) for k in list(s.net_of)+[j["hit"] for j in s.joints if j["hit"]] if str(k).startswith("post") and k in u}
+        for e in filter(None, c.a.get("EXPECT", "").split(",")):
+            q = e.split(":")
+            try: got[frozenset(q[:2])] = float(q[2])
+            except (IndexError, ValueError): s.bad("shorts_expect", f"COMB_SHORTS: cannot read EXPECT={e}")
+        for r, p in s.placed.items():
+            if p["part"].kind != "r": continue
+            v = s.prod["parts"].get(r, {}).get("value", p["part"].value); a, b = f"{r}.1", f"{r}.2"; na, nb = s.net_of.get(a), s.net_of.get(b)
+            if v is None or na is None or nb is None or na == nb or not all(k in u and u.find(k) in ends for k in (a, b)): continue
+            w = got.pop(frozenset((na, nb)), None)
+            if w is None and v < 200: s.bad("shorts_expect", f"{r} ({v:g} ohm) joins {na} and {nb}: the shorts test will stop the job here")
+            elif w is not None and abs(w-v) > .3*w+2: s.bad("shorts_expect", f"{r} is {v:g} ohm but COMB_SHORTS expects {w:g}")
+        for k in got: s.bad("shorts_expect", f"COMB_SHORTS expects a part between {' and '.join(sorted(k))}, there is none")
     def post_check(s, c, key, net, what):
         v = c.a.get(key); m = re.fullmatch(r"(?:post)?(\d+)", v or "", re.I)
         if not m:                                      # a wire or net name: use the post its first joint really hit
@@ -1254,6 +1268,7 @@ def f_swap_parts(C, S, b):
 def f_power_early(C, S, b):
     on = [i for i in named(C, "COMB_POWER") if C[i].f("ON", 0) > 0]; sh = [i for i in named(C, "COMB_SHORTS") if on and i < on[0]]
     return [("power on moved before the last shorts test", ins(rm(C, [on[0]]), sh[-1], [C[on[0]]]), S), ("no shorts tests", rm(C, sh), S)] if sh else []
+def f_no_expect(C, S, b): return [("COMB_SHORTS without its wanted values", [G(c.name, **{k: v for k, v in c.a.items() if k != "EXPECT"}) if c.name == "COMB_SHORTS" else c for c in C], S)] if any("EXPECT" in C[i].a for i in named(C, "COMB_SHORTS")) else []
 def f_pick_attached(C, S, b): return [(f"pick used while attached at {j['hit']}", ins(C, j["idx"]+1, [G("TOOL_UP", TOOL="ALL"), G("TOOL_DOWN", TOOL="pick"), G("VACUUM", S=1)]), S) for j in good_joints(b)]
 def f_clean_attached(C, S, b): return [(f"TIP_CLEAN while attached at {j['hit']}", ins(C, j["idx"]+1, [G("TIP_CLEAN")]), S) for j in good_joints(b)]
 def f_cell_hot(C, S, b):

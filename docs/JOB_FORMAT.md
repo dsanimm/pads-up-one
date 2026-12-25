@@ -66,7 +66,7 @@ This limits the force of `TUG`; the distance does not, because 3 of this wire is
 | `VACUUM S=1|0` | pick / release. The runner checks the vacuum sensor |
 | `ROTATE A=` | pick rotation, degrees |
 | `LOOK WHAT=tray|part REF=|wire WIRE=|lid|lid_bed|bed_clear` | pictures and check, see below. No tool may be down and no wire attached |
-| `COMB_SHORTS WIRES=a,b,...` | 32-way matrix; every listed wire's post must be isolated from the posts of other nets, and joined to posts of the same net |
+| `COMB_SHORTS EXPECT=net:net:ohm,... WIRES=a,b,...` | 32-way matrix; every listed wire's post must be isolated from the posts of other nets, and joined to posts of the same net. EXPECT names the fuses and resistors under 300 ohm that join two nets on purpose, once both their ends are soldered; the reading may differ by 30 % + 2 ohm. Without it they count as solder bridges. For a part of about 2 ohm or less this also means that a solder bridge across the part itself is not seen |
 | `COMB_POWER ON=1|0 V= GND= AMAX=` | power the product through two posts |
 | `COMB_FLASH TX= RX= BOOT= GND= PWR= FILE=` | flash through posts. TX and RX are the product's pins. BOOT = strap post of an ESP32-family part, or -1 for an RP2040 with the preloaded bootloader, see below. FILE is looked up in `firmware_dir` on the host. `COMB_POWER ON=1` first |
 | `SELFTEST NAME=` | one function test, result read over the serial posts |
@@ -83,7 +83,7 @@ Stock slots are declared in comments: `;SLOT n X=<machine x> Z=<top of part> BIT
 
 ### Wire names
 `<net>#<n>`, for example `GND#1` = the second wire of GND. **`WIRE=` must be the last argument on the line, and nothing may follow it:** Klipper cuts a command's parameters at `#`. The macros read the raw line to get the full name.
-`COMB_SHORTS WIRES=` takes the same names, separated by commas, and is alone on its line.
+`COMB_SHORTS WIRES=` takes the same names, separated by commas, and comes last on its line. EXPECT takes net names without `#`.
 
 ### ALIGN
 - `LOOK WHAT=part REF=` measures how a part lies: (dx, dy) of its centre from the nominal place and dtheta in radians, positive counter-clockwise seen from above, tray axes. The host keeps the last result of each REF until the next `ASSEMBLY_BEGIN`; a failed LOOK deletes it.

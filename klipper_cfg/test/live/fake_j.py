@@ -85,7 +85,7 @@ def out(t):
     q = json.loads(t); unstrip(q)
     if q.get('id') is not None or 'ev' in q: note('out', q)
     if 'mute' not in hw.ctl(): os.write(m, t.encode() + b'\n')
-app = main_j.App(hw, out); buf = b''; lines = []; product = None
+hw.res[(4, 12)] = .5; app = main_j.App(hw, out); buf = b''; lines = []; product = None
 def strip(line):
     """COMB_CHECK looks at an empty strip: take the simulated product off the posts until its answer is out. 'bridge' in the control file joins posts 4 and 5."""
     global product

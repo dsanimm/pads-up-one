@@ -15,7 +15,8 @@ WELL_DEPTH = 1.0; WELL_W = 1.0; WELL_WIRE = 2.0
 POCKET_CLEAR = 0.20; POCKET_LEAD = 0.5
 FRONT_CLEAR = 10.0     # joints to the front wall (iron leans 35 deg forward)
 PITCH_MIN = 1.27; PLACE_LIMIT = 0.40
-MAX_FOOT = (100, 174); MAX_H = 45; MAX_V = 24
+MAX_FOOT = (100, 174); MAX_H = 45; MAX_V = 24; TEST_V = 5      # TEST_V: the only voltage the tester can supply
+LOW_OHM = 300     # below this a part between two nets needs a wanted value in COMB_SHORTS (the meter calls anything under 200 a leak)
 LID_RIB_PITCH = 35.0; RIB_SPAN = 40.0; LID_GAP = 0.3; LID_T = 2.0; LID_TOP = 1.6; LID_RIM_Z = 7.15; SLOT_MOUTH = 2.0; ALIGN_MAX = 0.40; LEDGE = 0.8; NOTCH_DIP = -1.0; KNIFE_END = 7.0   # telescoping cap over the tray walls
 KNIFE_IN = 3.2         # tails are cut this far inside the tray's right edge
 GATE_GAP = 0.6; GATE_T = 1.2; GATE_H = 2.4; GATE_STRAIGHT = 1.6; GATE_MOUTH = 0.85; GATE_HALF = 1.65      # slotted V-mouth gate beside each pad: centres the wire on the pad

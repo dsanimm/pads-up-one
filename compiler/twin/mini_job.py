@@ -22,7 +22,7 @@ def job():
         side[0] = -3
         o.extend(["NEEDLE_SIDE SIDE=L", "G0 Z30 F9000", f"G0 X230 Y{62+3*n}", "TOOL_DOWN TOOL=needle", "G1 Z0.4 F600", f"JOINT ID=post{n} CLASS=post WIRE={w}", "TUG DX=-0.3", "WIRE_FREE",
                   "G1 Z17 F600", f"G1 {at(86.3, y)} F3000"]); z(2.8)
-    def end(w): z(4.6); o.extend(["WIRE_SNIP", "TOOL_UP TOOL=needle", "G0 Z30 F9000", "TIP_CLEAN", f"COMB_SHORTS WIRES={w}"])
+    def end(w): z(4.6); o.extend(["WIRE_SNIP", "TOOL_UP TOOL=needle", "G0 Z30 F9000", "TIP_CLEAN", f"COMB_SHORTS {'EXPECT=A:VCC:100 ' if 'VCC' in w else ''}WIRES={w}"])
     place(1, 360, 1.0, "R1", 63, 19.5, 0, 7); place(2, 360, 1.0, "R2", 72, 14, 180, 7, 90); place(3, 350, 1.5, "D1", 48, 16.5, 0, 7)
     place(5, 375, 5.2, "J1P", 17, 47, 0, 7); place(6, 380, 5.2, "J1N", 75, 47, 0, 7)
     # GND: slot y 46.5 -> gate (79.6, 47) -> J1N.1 -> out by the same gate -> round the peg (81.5, 17.5) -> gate (76.5, 15.3) -> R2.2

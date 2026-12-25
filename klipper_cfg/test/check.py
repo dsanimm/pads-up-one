@@ -35,7 +35,7 @@ if mode == 'static':
     say(len({(p >> 1) & 7 for p in hw}) == len(hw), f"hardware PWM pins {hw} do not share a slice")
     m = cfg(here + '/macros.cfg')
     have = {s.split()[1].upper() for s in m.sections() if s.startswith('gcode_macro')} | set(re.findall(r"(?<!\w)\('([A-Z_]{3,})', '", open(here + '/padsup_link.py').read(), re.M)) | {'G0/G1'}
-    want = {w for row in re.findall(r'^\| (`.*?) \|', open(here + '/../JOB_FORMAT.md').read(), re.M) for w in re.findall(r'`([A-Z][A-Z_0-9/]+)', row)}
+    want = {w for row in re.findall(r'^\| (`.*?) \|', open(here + '/../docs/JOB_FORMAT.md').read(), re.M) for w in re.findall(r'`([A-Z][A-Z_0-9/]+)', row)}
     say(want <= have, f"every command in JOB_FORMAT.md exists ({len(want)}): missing {sorted(want - have)}")
     job = open(here + '/test/all_macros.gcode').read(); own = {h for h in have if not h.startswith('_') and h != 'G0/G1'}
     left = {h for h in own - {'JC_CLEAR', 'PADSUP_SCRAP'} if not re.search(rf'^{h}\b', job, re.M)}
@@ -200,6 +200,7 @@ if mode == 'bad':
         (beg + "PRESS FORCE=5\n", "the pick is not down", ""),
         (pad + "JOINT ID=U1.1 CLASS=pad WIRE=GND#0\n", "JOINT U1.1 failed: simulated failure (next step: second_wire)", "[padsup_link]\nsimulate_fail: U1.1\n"),
         (pad + "JOINT ID=U1.1 CLASS=pad WIRE=GND#0\nM118 reheat worked\nNO_SUCH_THING\nTUG DX=0.9\n", "U1.1: simulated failure, reheat_solder", "[padsup_link]\nsimulate_fail: U1.1*2\n"),
+        (beg + "COMB_SHORTS EXPECT=1:3:0.5 WIRES=1,2\n", "bad EXPECT=1:3:0.5", ""),
         (beg + "COMB_SHORTS WIRES=1,2\n", "COMB_SHORTS failed: simulated failure", "[padsup_link]\nsimulate_fail: shorts\n"),
         (raw, "joint controller: cannot open J", (("simulated_camera_for_tests", "#"), "[padsup_link]\nsimulate: False\nserial: /dev/no-such-port\n")),
         # ---- revision C

@@ -145,13 +145,21 @@ def test_joint():
     L.joint('b', 3500); L.next('b', 'fail', 'x'); L.joint('b', 3500); ok('liquid time over 6 s skips to second_wire', L.next('b', 'fail', 'x')['next'] == 'second_wire')
     ok('unsure -> firmware_test, never a reheat', L.next('c', 'unsure')['next'] == 'firmware_test')
 def test_meter():
-    def run(chk, setup, cmd='verify'):
-        hw = Sim(5); hw.t = 0; setup(hw); h = Host(hw); return h.ask(cmd=cmd, j='q', post=1, chk=chk, cool=0)
+    def run(chk, setup, cmd='verify', was=0.0):
+        hw = Sim(5); hw.t = 0; setup(hw); h = Host(hw); h.app.base['q'] = {'kind': 'cap', 'uf': was} if chk['k'] == 'c' else None; return h.ask(cmd=cmd, j='q', post=1, chk=chk, cool=0)
     r = run({'k': 'r', 'to': 3, 'ohm': 330}, lambda h: h.res.update({(1, 3): 330.0})); ok(f"330 ohm reads {r['ohm']}", r['v'] == 'pass' and abs(r['ohm'] - 330) < 5)
     r = run({'k': 'r', 'to': 3, 'ohm': 10000}, lambda h: h.res.update({(1, 3): 10000.0})); ok(f"10 k reads {r['ohm']}", r['v'] == 'pass' and abs(r['ohm'] - 10000) < 200)
     ok('open resistor fails', run({'k': 'r', 'to': 3, 'ohm': 330}, lambda h: None)['v'] == 'fail')
     for uf in (1.0, 10.0, 100.0):
         r = run({'k': 'c', 'to': 3, 'uf': uf}, lambda h: h.cap_uf.update({(1, 3): uf})); ok(f"{uf:g} uF reads {r.get('uf')}", r['v'] == 'pass' and abs(r['uf'] / uf - 1) < .25)
+    def capjoint(before, new):                                     # the whole sequence: reading before, joint, check. new = 0: C1's other end is not soldered
+        hw = Sim(5, cls='small'); hw.cap_uf.update({(1, 3): before}); hw.cap_new = {(1, 3): new} if new else {}; h = Host(hw); q = dict(j='C1.2', post=1, chk={'k': 'c', 'to': 3, 'uf': 10})
+        j = h.ask(cmd='joint', cls='small', **q); return h.ask(cmd='verify', **q) if j['ok'] else j
+    for before in (1e-4, 10.0, 22.0):
+        r = capjoint(before, 10.0); ok(f"10 uF added to {before:g} uF reads {r.get('uf')} -> pass", r['v'] == 'pass')
+        r = capjoint(before, 0); ok(f"nothing added to {before:g} uF -> fail, although the net itself reads as a capacitor", r['v'] == 'fail' and r['why'] == 'part_open')
+    ok('10 uF on top of 100 uF -> unsure, not passed', capjoint(100.0, 10.0)['v'] == 'unsure')
+    ok('capacitor without a reading from before the joint -> unsure', (lambda h: h.ask(cmd='verify', j='z', post=1, chk={'k': 'c', 'to': 3, 'uf': 10}, cool=0))(Host((lambda w: (w.cap_uf.update({(1, 3): 10.0}), w)[1])(Sim(5))))['v'] == 'unsure')
     ok('missing capacitor fails', run({'k': 'c', 'to': 3, 'uf': 10}, lambda h: h.cap_uf.update({(1, 3): 1e-4}))['v'] == 'fail')
     ok('100 nF is reported untestable, not passed', run({'k': 'c', 'to': 3, 'uf': .1}, lambda h: None)['v'] == 'untested')
     ok('no check possible is reported untested', run({'k': 'none'}, lambda h: None)['v'] == 'untested')
@@ -159,6 +167,9 @@ def test_meter():
     hw = Sim(5); hw.res[(9, 21)] = .05; hw.res[(2, 30)] = 4.0; hw.res[(5, 11)] = 60.0; hw.cap_uf[(0, 1)] = 1000.0; h = Host(hw); t = hw.t
     r = h.ask(cmd='shorts', groups=[[0, 6]] + [[i] for i in range(1, 32) if i != 6], expect=[[2, 30, 4.0]]); bad = {(b['a'], b['b']): b['k'] for b in r['bad']}
     ok(f"32 posts, {r['pairs']} pairs in {(hw.t-t)/1000:.1f} s (model time): finds the 0.05 ohm short and the 60 ohm leak, accepts the 4 ohm coil and an empty 1000 uF capacitor", bad == {(9, 21): 'short', (5, 11): 'leaky'})
+    for ohm, want in ((.15, True), (.75, True), (4.0, False)):          # the battery fuse of the air sensor: 0.15 to 0.75 ohm, wanted 0.5
+        hw = Sim(5); hw.res[(9, 21)] = ohm; r = Host(hw).ask(cmd='shorts', groups=[[9], [21]], expect=[[9, 21, .5]]); r0 = Host(hw).ask(cmd='shorts', groups=[[9], [21]])
+        ok(f"{ohm} ohm between two nets: {'accepted' if want else 'refused'} when 0.5 is wanted, a fault when nothing is", r['ok'] == want and not r0['ok'])
     h = Host(Sim(5)); r = h.ask(cmd='shorts', groups=[[0, 6], [1, 2]]); ok('two posts of one net that are not joined -> open', r['bad'] == [{'a': 1, 'b': 2, 'k': 'open', 'ohm': 1e6}])
     # ---- the empty post strip (COMB_CHECK)
     ALL = [[i] for i in range(32)]; ask = lambda hw: Host(hw).ask(cmd='shorts', groups=ALL, live=1)

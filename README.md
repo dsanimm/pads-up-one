@@ -37,8 +37,15 @@ If a layout is refused, the message names the pin or wire. More `slack` on a par
 ## Run the tests
 
 - `python3 compiler/twin/test_twin.py`
+- `python3 compiler/padsup/test_pins.py` (each module's pin order against published footprints; run it after every change to `parts.py`)
 - `python3 joint_controller/sim_test.py`
 - `bash klipper_cfg/test/run_batch.sh KLIPPER_CHECKOUT WORKDIR PYTHON_WITH_KLIPPY_PACKAGES PYTHON_WITH_NUMPY compiler/jobs`
+
+## Not finished
+
+- **There is no firmware for the products yet.** The jobs ask for `air_node.bin`, `macro_pad.bin` and `glow_tile.bin`, and each self-test needs an answer from the product. Without these files a job stops at `COMB_FLASH`.
+- The "current step" tests take the product's own word. The tester does not judge the current yet.
+- Small boards differ between sellers. Compare the printed pin names of every module with `compiler/padsup/parts.py` before you load it. The pin order of the SHT31 board has not been checked against any source.
 
 ## Before anything gets hot
 

@@ -130,8 +130,9 @@ try:
         + wire('GND#0', 6, 200, 'ALIGN REF=U1 DX=5 DY=-3\nG1 X200 F2400\nJOINT ID=U1.GND CLASS=pad WIRE=GND#0\nVERIFY ID=U1.GND WIRE=GND#0 POST=6\nTUG DX=-0.2\nALIGN REF=NONE\nG1 X200 F2400\n') + END
         + wire('5V#0', 4, 200, 'JOINT ID=U1.5V CLASS=hole WIRE=5V#0\n') + END
         + wire('TXD#0', 1, 190, 'JOINT ID=U1.IO21 CLASS=pad WIRE=TXD#0 CHK=d\nVERIFY ID=U1.IO21 WIRE=TXD#0 POST=1\nTUG DX=-0.2\n') + END
-        + 'COMB_SHORTS WIRES=GND#0,5V#0,TXD#0\nCOMB_POWER ON=1 V=4 GND=6 AMAX=0.5\nCOMB_FLASH TX=1 RX=9 BOOT=-1 GND=6 PWR=4 FILE=x.bin\nSELFTEST NAME=SW1_press\nCOMB_POWER ON=0\n', 240)
-    say(st == 'complete', f"file with 6 joints, verify, tug, shorts, power, flash bridge and self-test against the real Pico J code: {st}, {time.monotonic() - t0:.0f} s")
+        + wire('BAT#0', 12, 180, 'JOINT ID=F1.1 CLASS=hole WIRE=BAT#0\n') + END      # fake_j.py joins posts 4 and 12 with 0.5 ohm: a fuse
+        + 'COMB_SHORTS EXPECT=BAT:5V:0.5 WIRES=GND#0,5V#0,TXD#0,BAT#0\nCOMB_POWER ON=1 V=4 GND=6 AMAX=0.5\nCOMB_FLASH TX=1 RX=9 BOOT=-1 GND=6 PWR=4 FILE=x.bin\nSELFTEST NAME=SW1_press\nCOMB_POWER ON=0\n', 240)
+    say(st == 'complete', f"file with 8 joints and a fuse, verify, tug, shorts, power, flash bridge and self-test against the real Pico J code: {st}, {time.monotonic() - t0:.0f} s")
     e = events(t0); f = [x for x in e if x[1] == 'product_flashed']; b = [x[2] for x in e if x[1] == 'product_boots']
     if FT: say(len(f) == 1 and f[0][3] == hashlib.sha1(FW).hexdigest() and b[-2:] == ['bootloader', 'program'], f"BOOT=-1: Katapult's own flashtool.py wrote and verified {f and f[0][2]} bytes through J's bridge into the stand-in bootloader; product starts: {b}")
     else: print('SKIP flashtool.py not given, the bridge carried no program')
@@ -143,12 +144,12 @@ try:
         for i, x in enumerate(e):
             if x[1] == 'out' and x[2].get('ev') == k: y = next((z for z in e[i:] if z[1] == n), None); d += [y[0] - x[0]] if y else []
         lat[k] = d
-    say(len(lat['lift']) == 6 and max(lat['lift']) < .35, f"J 'lift' to servo pulse: {min(lat['lift'] or [9]) * 1000:.0f}-{max(lat['lift'] or [9]) * 1000:.0f} ms; 'down' to servo pulse: {min(lat['down'] or [9]) * 1000:.0f}-{max(lat['down'] or [9]) * 1000:.0f} ms (test PC, includes up to 20 ms servo frame)")
+    say(len(lat['lift']) == 8 and max(lat['lift']) < .35, f"J 'lift' to servo pulse: {min(lat['lift'] or [9]) * 1000:.0f}-{max(lat['lift'] or [9]) * 1000:.0f} ms; 'down' to servo pulse: {min(lat['down'] or [9]) * 1000:.0f}-{max(lat['down'] or [9]) * 1000:.0f} ms (test PC, includes up to 20 ms servo frame)")
     con = [x[2]['contact'] for x in e if x[1] == 'out' and 'contact' in x[2]]; say(bool(con) and max(con) < 6000, f"contact times seen by J: {con} ms (Pico S trips at 6000)")
     i = next((i for i, x in enumerate(e) if x[1] == 'out' and x[2].get('ev') == 'feed' and x[2]['mm'] == 6), 0); f1 = next((x for x in e[:i][::-1] if x[1] == 'out' and x[2].get('ev') == 'feed'), (0, 0, {})); h = next((x for x in e[i:] if x[1] == 'out' and 'contact' in x[2]), (0, 0, {}))
     say(i > 0 and f1[2].get('mm') == 3 and h[2].get('ok') is True and h[2]['contact'] <= 4500, f"CLASS=hole: J asked for 3 mm, then 6 mm {(e[i][0] - f1[0]) * 1000 if i else 0:.0f} ms later, contact {h[2].get('contact')} ms (limit 4500)")
     up = next((x[0] - e[i][0] for x in e if x[1] == 'tip_up' and x[0] > e[i][0]), 0) if i else 0; say(1.36 < up < 5, f"the tip stays down {up:.2f} s after the second step was asked for; 0.3 s of drop time and 1.06 s of feeding have to fit")
-    say(sum('pulled, not measured' in o for o in a.out) == 3, "TUG right after each of the 3 post joints")
+    say(sum('pulled, not measured' in o for o in a.out) == 4, "TUG right after each of the 4 post joints")
     say(any('LOOK part U1: +0.200 -0.100 mm, +0.0200 rad' in o for o in a.out), "the measured position of U1 reached the host with dx, dy and dtheta")
     say(any('U1.IO21' in o and 'ok, breakthrough' in o for o in a.out), "breakthrough was measured on a pad joint: " + next((o for o in a.out if 'U1.IO21 ok' in o), '-'))
     say(any('untested' in o for o in a.out), "without CHK= VERIFY and TUG say 'untested' instead of passing")

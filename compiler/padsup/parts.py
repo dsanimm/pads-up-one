@@ -1,5 +1,6 @@
 """Part library, drawn PADS-UP: what the camera sees in the pocket (mirror image of a datasheet view from the working face).
 pad = (name, x, y, w, h, exits). exits: 'L','R','LR' or '*' (isolated pad, any direction). Pad rows run along Y so wires leave in +/-X.
+Pin orders are checked against published pinouts by padsup/test_pins.py: run it after every edit here.
 Sizes are for common modules; clones differ by a few tenths, so measure a batch and edit. z = height below the pad plane."""
 from dataclasses import dataclass
 @dataclass
@@ -16,12 +17,12 @@ class Part:
     hump: float | None = None     # half width (x) of the strip that really stands proud; None = everything between the pad rows. Measure yours
 def side(names, x, y0, pitch, ex, pw=1.6, ph=1.5): return [(n, x, y0-i*pitch, pw, ph, ex) for i, n in enumerate(names)]
 L = [
- Part("ESP32C3_MINI", 18.0, 22.5, 4.3, side("5V GND 3V3 IO4 IO3 IO2 IO1 IO0".split(), 7.62, 8.0, 2.54, "R")+side("IO5 IO6 IO7 IO8 IO9 IO10 IO20 IO21".split(), -7.62, 8.0, 2.54, "L"),
+ Part("ESP32C3_MINI", 18.0, 22.5, 4.3, side("5V GND 3V3 IO4 IO3 IO2 IO1 IO0".split(), -7.62, 8.0, 2.54, "L")+side("IO5 IO6 IO7 IO8 IO9 IO10 IO20 IO21".split(), 7.62, 8.0, 2.54, "R"),
       port=("+y", 0, 9.6, 3.8), ident="chip id over UART", usd=2.6, proud=.2, pcb=1.0, hole=True),
  Part("RP2040_ZERO", 18.0, 23.5, 4.3, side("5V GND 3V3 IO29 IO28 IO27 IO26 IO15 IO14".split(), 7.62, 9.0, 2.54, "R")+side("IO0 IO1 IO2 IO3 IO4 IO5 IO6 IO7 IO8".split(), -7.62, 9.0, 2.54, "L"),
       port=("+y", 0, 9.6, 3.8), ident="flash id over UART/USB", usd=2.2, proud=.2, pcb=1.0, hole=True),
  Part("SHT31_BRK", 10.5, 13.0, 2.6, side("VIN GND SCL SDA".split(), -4.0, 3.81, 2.54, "L"), window=(1.8, 0, 3, 3, "open"), ident="i2c 0x44", usd=2.2, proud=.2, pcb=1.6, hole=True),
- Part("OLED096", 27.8, 27.3, 4.0, side("GND VCC SCL SDA".split(), 12.4, 3.81, 2.54, "R"), window=(-1.5, 0, 11.8, 22.5, "open"), bit="cup20", ident="i2c 0x3C", usd=2.3, hole=True, hump=8.0),
+ Part("OLED096", 27.8, 27.3, 4.0, side("SDA SCL VCC GND".split(), 12.4, 3.81, 2.54, "R"), window=(-1.5, 0, 11.8, 22.5, "open"), bit="cup20", ident="i2c 0x3C", usd=2.3, hole=True, hump=8.0),
  Part("WS2812B", 5.0, 5.0, 1.6, [("VDD", 2.45, 1.65, 1.5, 1.0, "R"), ("DOUT", 2.45, -1.65, 1.5, 1.0, "R"), ("DIN", -2.45, 1.65, 1.5, 1.0, "L"), ("GND", -2.45, -1.65, 1.5, 1.0, "L")],
       window=(0, 0, 9, 9, "diffuse"), ident="current step", usd=0.06, proud=0),
  Part("TACT6", 6.2, 6.2, 5.0, [("1", -4.1, 2.25, 1.6, 1.2, "L"), ("1b", 4.1, 2.25, 1.6, 1.2, "R"), ("2", 4.1, -2.25, 1.6, 1.2, "R"), ("2b", -4.1, -2.25, 1.6, 1.2, "L")], key=True, joined=(("1", "1b"), ("2", "2b")), kind="switch", usd=0.05, proud=0),

@@ -234,6 +234,22 @@ def classify(v1, i1, v2, i2):
     if 0.040 < v2 - v1 < 0.300: return 'diode' if 0.25 < v1 < 0.95 else ('led' if 1.3 < v1 < 3.0 else 'odd')
     return 'odd'
 
+def g_cap(post, chk):
+    """Capacitance between post and chk['to'] in uF. None: a direct short."""
+    rs = R_SENSE + R_LV + 2 * R_MUX; tau = chk['uf'] * rs                       # us
+    yield ('mux', post, post, chk['to']); yield ('drive', 'Z0'); yield ('wait', int(tau / 25) + 5)
+    n = 200; us = max(50, int(tau / 100)); q = yield ('cap', n, us, 'LV'); yield ('wait', int(tau / 25) + 5)
+    vf = yield ('adc', 'S'); yield ('drive', 'Z0')
+    a = sum(q[5:25]) / 20 * ADC16; b = sum(q[90:110]) / 20 * ADC16
+    if vf < 0.1: return None
+    return 0.0 if a > 0.85 * vf else 85 * us / math.log((vf - a) / max(1e-4, vf - b)) / rs
+
+def g_capbase(post, chk):
+    """Before the joint: what is already on the net, for example the output capacitor of a module."""
+    if chk['uf'] < 1: return None
+    u = yield from g_cap(post, chk)
+    return None if u is None else {'kind': 'cap', 'uf': u}
+
 def g_verify(post, chk, base=None, cool_ms=0):
     """Part-side check with the iron up. chk: {'k':'d','gnd':g,'n':parts already on the net} pin against GND; {'k':'led','a':p,'c':p};
     {'k':'r','to':p,'ohm':x,'tol':.1}; {'k':'c','to':p,'uf':x}; {'k':'none'}.
@@ -262,14 +278,13 @@ def g_verify(post, chk, base=None, cool_ms=0):
         return {'v': 'pass' if ok else 'fail', 'ohm': round(ohm, 1), 'why': None if ok else 'part_value'}
     if k == 'c':
         if chk['uf'] < 1: return {'v': 'untested', 'why': 'small_c'}
-        rs = R_SENSE + R_LV + 2 * R_MUX; tau = chk['uf'] * rs                       # us
-        yield ('mux', post, post, chk['to']); yield ('drive', 'Z0'); yield ('wait', int(tau / 125) + 5)
-        n = 200; us = max(50, int(tau / 100)); q = yield ('cap', n, us, 'LV'); yield ('wait', int(tau / 125) + 5)
-        vf = yield ('adc', 'S'); yield ('drive', 'Z0')
-        a = sum(q[5:25]) / 20 * ADC16; b = sum(q[90:110]) / 20 * ADC16
-        if vf < 0.1: return {'v': 'fail', 'why': 'part_short'}
-        if a > 0.85 * vf: return {'v': 'fail', 'why': 'part_open', 'uf': 0}
-        uf = 85 * us / math.log((vf - a) / max(1e-4, vf - b)) / rs
+        uf = yield from g_cap(post, chk)
+        if uf is None: return {'v': 'fail', 'why': 'part_short'}
+        was = base['uf'] if base and base.get('kind') == 'cap' else None
+        if was is None: return {'v': 'unsure', 'uf': round(uf, 2), 'why': 'no_reading_before'}
+        if was > 5 * chk['uf']: return {'v': 'unsure', 'uf': round(uf, 2), 'was': round(was, 2)}     # one more small capacitor does not show
+        uf -= was                                                                  # only the increase proves this joint
+        if uf < 0.1 * chk['uf']: return {'v': 'fail', 'why': 'part_open', 'uf': round(max(0.0, uf), 2), 'was': round(was, 2)}
         ok = chk.get('lo', 0.4) * chk['uf'] <= uf <= chk.get('hi', 1.8) * chk['uf']
         return {'v': 'pass' if ok else 'fail', 'uf': round(uf, 2), 'why': None if ok else 'part_value'}
     return {'v': 'untested', 'why': 'unknown_check'}

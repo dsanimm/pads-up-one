@@ -48,6 +48,13 @@ def needle_track(leg, pegs):
         a, b, c = keep[-1], out[i], out[i+1]
         if abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))/max(math.dist(a, c), 1e-6) > .015: keep.append(b)
     return keep+[out[-1]]
+def expect(p, made):
+    """Resistors and fuses below R.LOW_OHM join two nets on purpose. Without a wanted value the shorts test would call them solder bridges."""
+    o = []
+    for r, (t, *_) in p.parts.items():
+        v = p.spec["parts"][r].get("value", t.value); q = [k for k in p.pads.values() if k.ref == r and k.key in made]
+        if t.kind == "r" and v is not None and v < R.LOW_OHM and len(q) == 2 and q[0].net != q[1].net: o.append(f"{q[0].net}:{q[1].net}:{v:g}")
+    return f"EXPECT={','.join(o)} " if o else ""
 def check_for(p, key, net, made):
     """Electrical check the comb can make on this joint once it is soldered (see klipper_cfg/padsup_link.py). made = pads already soldered."""
     r, n = key.split("."); t = p.parts[r][0]; v = p.spec["parts"][r].get("value", t.value); gnd = next((k for k, q in p.nets.items() if q.get("kind") == "gnd"), None)
@@ -162,7 +169,7 @@ def plan(p, rt):
                 if prev == k+1: ch = [Chain(gg[0], gg[1], m, min(R.GATE_STRAIGHT, REST+.3)) for m in (0.0, .15, R.MU)]
             else: own.append(own_stub)
         fl.lay([]) if not own else setattr(fl, "seg", np.vstack([fl.seg, np.array(own, float)])); fl.made += [path[k][:2] for k in joints]
-        A("ALIGN REF=NONE"); rise(R.NEEDLE_Z+4.2); A("WIRE_SNIP"); A("TOOL_UP TOOL=needle"); A(f"G0 Z{SAFE} F{F_Z}"); laid.append(w); A(f"LOOK WHAT=wire WIRE={w}"); A(f"COMB_SHORTS WIRES={','.join(laid)}")
+        A("ALIGN REF=NONE"); rise(R.NEEDLE_Z+4.2); A("WIRE_SNIP"); A("TOOL_UP TOOL=needle"); A(f"G0 Z{SAFE} F{F_Z}"); laid.append(w); A(f"LOOK WHAT=wire WIRE={w}"); A(f"COMB_SHORTS {expect(p, made)}WIRES={','.join(laid)}")
     rt.over = [q[1:] for q in fl.over]; rt.over_w = [q[0] for q in fl.over]
     post = {w.split('#')[0]: rt.post[w][0] for w in reversed(rt.order)}; f = p.spec["flash"]
     A("; power, flash, test through the comb"); A(f"COMB_POWER ON=1 V={post[f['pwr']]} GND={post[f['gnd']]} AMAX=0.6"); A(f"COMB_FLASH TX={post[f['tx']]} RX={post[f['rx']]} BOOT={post[f['boot']] if f['boot'] else -1} GND={post[f['gnd']]} PWR={post[f['pwr']]} FILE={p.name}.bin")

@@ -1,4 +1,4 @@
-Looks on the three final products, 25 December. Drawn pictures only, held-out looks. This is the newest result: look.py finds bright bodies (WS2812B) by their four edges since then.
+Looks on the three final products, 25 December. Drawn pictures only, held-out looks. Since then air_node and glow_tile were wired anew (corrected pins): same parts, slightly other places, not run again. This is the newest result: look.py finds bright bodies (WS2812B) by their four edges since then.
 RESULTS.txt and RESULTS_revC.txt were made before that change.
 Three numbers: accepted at the first look, within two looks, within three looks (the second and third stand 6 mm beside the first). Only 'good' should be accepted.
 look-alike: another part of the same outline. No picture can tell those apart, the electrical test has to.

@@ -1,5 +1,5 @@
 {"name": "mini", "size": [90, 60, 22], "volts": 1.5, "up": "+Y", "about": "twin test piece: two resistors, an LED and one AA cell. Not a real product; the flash map only exercises the checks", 
- "parts": {"R1": {"type": "R1206", "at": [63, 19.5]}, "R2": {"type": "R1206", "at": [72, 14], "rot": 180}, "D1": {"type": "LED1206", "at": [48, 16.5]}, "J1P": {"type": "CLIP_P", "at": [17, 47]}, "J1N": {"type": "CLIP_N", "at": [75, 47]}, "BT1": {"type": "AA_CELL", "at": [46, 47]}}, 
+ "parts": {"R1": {"type": "R1206", "at": [63, 19.5], "value": 100}, "R2": {"type": "R1206", "at": [72, 14], "rot": 180}, "D1": {"type": "LED1206", "at": [48, 16.5]}, "J1P": {"type": "CLIP_P", "at": [17, 47]}, "J1N": {"type": "CLIP_N", "at": [75, 47]}, "BT1": {"type": "AA_CELL", "at": [46, 47]}}, 
  "nets": [{"name": "GND", "kind": "gnd", "amps": 0.1, "pins": ["J1N.1", "R2.2"]},
   {"name": "VCC", "kind": "supply", "amps": 0.1, "pins": ["J1P.1", "R1.1"]},
   {"name": "K", "pins": ["D1.2", "R2.1"]},

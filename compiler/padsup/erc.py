@@ -4,6 +4,7 @@ from . import rules as R
 NEED = {"ESP32C3_MINI": ["GND", "5V|3V3"], "RP2040_ZERO": ["GND", "5V|3V3"], "OLED096": ["GND", "VCC", "SCL", "SDA"], "SHT31_BRK": ["VIN", "GND", "SCL", "SDA"], "WS2812B": ["VDD", "GND", "DIN"], "TACT6": ["1|1b", "2|2b"], "CLIP_P": ["1"], "CLIP_N": ["1"]}
 SERIAL = {"ESP32C3_MINI": ("IO21", "IO20", "IO9"), "RP2040_ZERO": ("IO0", "IO1", None)}
 SUPPLY = {"5V", "3V3", "VDD", "VCC", "VIN"}
+I2C = {"OLED096": (0x3C, "VCC"), "SHT31_BRK": (0x44, "VIN")}      # address, supply pad. Their pull-ups go to the supply pad, and the controllers' pins take 3.3 V only
 def erc(s):
     e = []; P, N = s["parts"], s["nets"]; W, D, H = s["size"]
     if any(c in str(s.get(k, "")) for k in ("name", "about") for c in "\n\r") or any("\n" in t for t in s.get("tests", [])): e.append("line break in a text field")
@@ -37,7 +38,24 @@ def erc(s):
             if not any(k.split(".")[0] != r and LIB[P[k.split('.')[0]]["type"]].kind == "r" and (LIB[P[k.split('.')[0]]["type"]].value or 0) > 10 for k, n in net.items() if n in (a, b)): e.append(f"{r} has no series resistor")
         if t.port and (p.get("rot", 0) or p["at"][1]+t.d/2 < D-R.WALL_T-1.0): e.append(f"{r}: its USB port does not face the back wall opening")
         if R.DECK_Z+t.proud+.3 > H-R.LID_TOP+1e-6: e.append(f"{r} is taller than the inside of the lid")
-    ctl = [r for r, p in P.items() if p["type"] in SERIAL]; f = s.get("flash")
+    low = {r: {net.get(r+".1"), net.get(r+".2")} for r, p in P.items() if LIB[p["type"]].kind == "r" and (p.get("value", LIB[p["type"]].value) or 1e9) < R.LOW_OHM}
+    for a, b in ((a, b) for a in low for b in low if a < b and low[a] & low[b]): e.append(f"{a} and {b} are low resistances on one net: the shorts test can only tell one at a time")
+    ctl = [r for r, p in P.items() if p["type"] in SERIAL]; f = s.get("flash"); at = {}
+    v5 = {net[f"{r}.5V"] for r in ctl if f"{r}.5V" in net}
+    for r, p in P.items():
+        if p["type"] not in I2C: continue
+        a, v = I2C[p["type"]]; c, d = net.get(r+".SCL"), net.get(r+".SDA")
+        if (c, a) in at: e.append(f"{r} and {at[c, a]} have the same I2C address {a:#04x} on one bus")
+        at[c, a] = r
+        if net.get(f"{r}.{v}") in v5: e.append(f"{r}.{v} is on the 5 V net: it would pull the controller's 3.3 V pins up to 5 V")
+        for q, w in (("SCL", "SDA"), ("SDA", "SCL")):
+            if net.get(f"{r}.{q}") and any(k.endswith("."+w) and n == net[f"{r}.{q}"] for k, n in net.items()): e.append(f"{r}.{q} is on a net with an {w} pin")
+        if any(n and not any(k.split(".")[0] in ctl for k, m in net.items() if m == n) for n in (c, d)): e.append(f"{r}: SCL or SDA does not reach the controller")
+    for t in s.get("tests") or []:                             # a test that names nothing real would always pass, or never
+        w = t.split(); r = w[0] if w else ""; k = LIB[P[r]["type"]].kind if r in P else None; ty = P[r]["type"] if r in P else None
+        ok = (w[1:] == ["press"] and k == "switch") or (w[1:] == ["current", "step"] and (k == "led" or ty == "WS2812B")) or (len(w) == 3 and w[1] == "i2c" and ty in I2C and w[2].lower() == f"{I2C[ty][0]:#04x}") \
+            or (t == "Wi-Fi beacon" and any(P[q]["type"] == "ESP32C3_MINI" for q in ctl)) or t == "controller id"
+        if not ok: e.append(f"test '{t}' does not fit any part of this product")
     if not f: e.append("no flash block")
     else:
         for k in ("pwr", "gnd", "tx", "rx"):
