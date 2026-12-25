@@ -45,3 +45,7 @@ If a layout is refused, the message names the pin or wire. More `slack` on a par
 - Vent outdoors: heated wire enamel can release isocyanates.
 - Never fit lithium cells unattended.
 - Pin numbers, dimensions and thermal limits marked EST or [P] are proposals. Measure your own printer.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
