@@ -1,0 +1,22 @@
+{
+ "name": "air_node",
+ "parts": 18,
+ "nets": 15,
+ "wires": 15,
+ "joints": 51,
+ "wire_m": 2.17,
+ "pegs": 39,
+ "pegs_used": 39,
+ "tray_cm3": 71.1,
+ "lid_cm3": 43.6,
+ "lid_rib_gaps_mm": [
+  40,
+  30,
+  39
+ ],
+ "weakest_foot": {
+  "tray": null,
+  "lid": 3.37
+ },
+ "lid_gap_mm": 0.3
+}

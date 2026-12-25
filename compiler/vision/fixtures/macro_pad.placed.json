@@ -1,0 +1,224 @@
+{
+ "name": "macro_pad",
+ "size": [
+  100,
+  90,
+  18
+ ],
+ "volts": 5,
+ "up": "+Y",
+ "about": "Six-key USB macro pad with a light per row",
+ "parts": {
+  "SW1": {
+   "type": "TACT6",
+   "at": [
+    24,
+    20
+   ]
+  },
+  "SW2": {
+   "type": "TACT6",
+   "at": [
+    50,
+    20
+   ]
+  },
+  "SW3": {
+   "type": "TACT6",
+   "at": [
+    76,
+    20
+   ]
+  },
+  "SW4": {
+   "type": "TACT6",
+   "at": [
+    24,
+    44
+   ]
+  },
+  "SW5": {
+   "type": "TACT6",
+   "at": [
+    50,
+    44
+   ]
+  },
+  "SW6": {
+   "type": "TACT6",
+   "at": [
+    76,
+    44
+   ]
+  },
+  "U1": {
+   "type": "RP2040_ZERO",
+   "at": [
+    50,
+    76.25
+   ]
+  },
+  "D1": {
+   "type": "LED1206",
+   "at": [
+    22.5,
+    69.0
+   ],
+   "slack": 4,
+   "rot": 180
+  },
+  "R1": {
+   "type": "R0805",
+   "at": [
+    31.0,
+    64.0
+   ],
+   "slack": 10,
+   "rot": 180
+  },
+  "D2": {
+   "type": "LED1206",
+   "at": [
+    79.0,
+    64.5
+   ],
+   "slack": 4,
+   "rot": 180
+  },
+  "R2": {
+   "type": "R0805",
+   "at": [
+    68.0,
+    64.0
+   ],
+   "slack": 10,
+   "rot": 0
+  }
+ },
+ "nets": [
+  {
+   "name": "GND",
+   "kind": "gnd",
+   "amps": 0.1,
+   "pins": [
+    "U1.GND",
+    "SW1.2",
+    "SW2.2",
+    "SW3.2",
+    "SW4.2",
+    "SW5.2",
+    "SW6.2",
+    "D1.2",
+    "D2.2"
+   ]
+  },
+  {
+   "name": "K1",
+   "pins": [
+    "U1.IO3",
+    "SW1.1"
+   ]
+  },
+  {
+   "name": "K2",
+   "pins": [
+    "U1.IO4",
+    "SW2.1"
+   ]
+  },
+  {
+   "name": "K3",
+   "pins": [
+    "U1.IO27",
+    "SW3.1"
+   ]
+  },
+  {
+   "name": "K4",
+   "pins": [
+    "U1.IO2",
+    "SW4.1"
+   ]
+  },
+  {
+   "name": "K5",
+   "pins": [
+    "U1.IO5",
+    "SW5.1"
+   ]
+  },
+  {
+   "name": "K6",
+   "pins": [
+    "U1.IO26",
+    "SW6.1"
+   ]
+  },
+  {
+   "name": "L1",
+   "pins": [
+    "U1.IO6",
+    "R1.1"
+   ]
+  },
+  {
+   "name": "L1K",
+   "pins": [
+    "R1.2",
+    "D1.1"
+   ]
+  },
+  {
+   "name": "L2",
+   "pins": [
+    "U1.IO15",
+    "R2.1"
+   ]
+  },
+  {
+   "name": "L2K",
+   "pins": [
+    "R2.2",
+    "D2.1"
+   ]
+  },
+  {
+   "name": "5V",
+   "kind": "supply",
+   "amps": 0.3,
+   "pins": [
+    "U1.5V"
+   ]
+  },
+  {
+   "name": "TXD",
+   "pins": [
+    "U1.IO0"
+   ]
+  },
+  {
+   "name": "RXD",
+   "pins": [
+    "U1.IO1"
+   ]
+  }
+ ],
+ "flash": {
+  "pwr": "5V",
+  "gnd": "GND",
+  "tx": "TXD",
+  "rx": "RXD",
+  "boot": null,
+  "image_mb": 0.3
+ },
+ "tests": [
+  "SW1 press",
+  "SW2 press",
+  "SW3 press",
+  "SW4 press",
+  "SW5 press",
+  "SW6 press",
+  "D1 current step",
+  "D2 current step"
+ ]
+}

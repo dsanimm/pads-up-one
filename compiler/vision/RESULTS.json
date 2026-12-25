@@ -1,0 +1,970 @@
+[
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 0,
+  "width": 1920,
+  "ok": true,
+  "rms_px": 0.6,
+  "error_mm": 0.049
+ },
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 1,
+  "width": 1280,
+  "ok": true,
+  "rms_px": 0.49,
+  "error_mm": 0.011
+ },
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 2,
+  "width": 1920,
+  "ok": true,
+  "rms_px": 0.59,
+  "error_mm": 0.01
+ },
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 3,
+  "width": 1280,
+  "ok": true,
+  "rms_px": 0.44,
+  "error_mm": 0.009
+ },
+ {
+  "split": "held",
+  "what": "part",
+  "n": 240,
+  "should_accept": 104,
+  "false_refusal": 5,
+  "should_refuse": 128,
+  "false_accept": 1,
+  "grey": 2,
+  "lookalike": 6,
+  "by": {
+   "missing": {
+    "right": 86
+   },
+   "good": {
+    "right": 99,
+    "false_refusal": 5,
+    "grey": 2
+   },
+   "wrong_part": {
+    "right": 14,
+    "false_accept": 1
+   },
+   "lookalike": {
+    "lookalike": 6
+   },
+   "turned": {
+    "right": 13
+   },
+   "too_far": {
+    "right": 14
+   }
+  },
+  "err_n": 100,
+  "err_median": 0.0334,
+  "err_p99": 0.1096,
+  "err_max": 0.1262,
+  "cpu_ms_per_picture": 122,
+  "cpu_ms_worst": 968,
+  "pictures": 1,
+  "cpu_ms_per_look": 131,
+  "cpu_ms_per_look_worst": 968,
+  "wrong": [
+   [
+    2054,
+    "false_refusal",
+    "good",
+    "BT1: no cell in the trough"
+   ],
+   [
+    2129,
+    "false_refusal",
+    "good",
+    "D2: outline does not fit a SS14_1206 (missing or wrong size)"
+   ],
+   [
+    2143,
+    "false_refusal",
+    "good",
+    "R1: pocket only looks lighter or darker than before, no chip in it"
+   ],
+   [
+    2158,
+    "false_accept",
+    "wrong_part",
+    ""
+   ],
+   [
+    2181,
+    "false_refusal",
+    "good",
+    "D1 has the size of a C0805, not a LED1206"
+   ],
+   [
+    2218,
+    "false_refusal",
+    "good",
+    "BT2: cannot see which end of the cell is +"
+   ]
+  ]
+ },
+ {
+  "split": "held",
+  "what": "tray",
+  "n": 60,
+  "should_accept": 33,
+  "false_refusal": 0,
+  "should_refuse": 27,
+  "false_accept": 2,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 33
+   },
+   "missing_peg": {
+    "right": 10
+   },
+   "stray": {
+    "right": 2,
+    "false_accept": 1
+   },
+   "string": {
+    "right": 9,
+    "false_accept": 1
+   },
+   "blocked_pocket": {
+    "right": 4
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 314,
+  "cpu_ms_worst": 433,
+  "pictures": 6,
+  "cpu_ms_per_look": 1931,
+  "cpu_ms_per_look_worst": 2749,
+  "wrong": [
+   [
+    3017,
+    "false_accept",
+    "string",
+    ""
+   ],
+   [
+    3030,
+    "false_accept",
+    "stray",
+    ""
+   ]
+  ]
+ },
+ {
+  "split": "held",
+  "what": "wire",
+  "n": 80,
+  "should_accept": 44,
+  "false_refusal": 1,
+  "should_refuse": 36,
+  "false_accept": 4,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "absent": {
+    "right": 11
+   },
+   "good": {
+    "right": 43,
+    "false_refusal": 1
+   },
+   "wrong_side": {
+    "right": 9,
+    "false_accept": 2
+   },
+   "off_pad": {
+    "right": 12,
+    "false_accept": 2
+   }
+  },
+  "err_n": 45,
+  "err_median": 0.0386,
+  "err_p99": 0.5058,
+  "err_max": 0.6102,
+  "cpu_ms_per_picture": 127,
+  "cpu_ms_worst": 493,
+  "pictures": 3,
+  "cpu_ms_per_look": 471,
+  "cpu_ms_per_look_worst": 1644,
+  "wrong": [
+   [
+    1009,
+    "false_accept",
+    "off_pad",
+    ""
+   ],
+   [
+    1016,
+    "false_accept",
+    "wrong_side",
+    ""
+   ],
+   [
+    1022,
+    "false_refusal",
+    "good",
+    "wire GND#1 is not where it should be between (74, 66) and (67, 72) (33% seen); wire GND#1 "
+   ],
+   [
+    1039,
+    "false_accept",
+    "wrong_side",
+    ""
+   ],
+   [
+    1051,
+    "false_accept",
+    "off_pad",
+    ""
+   ]
+  ]
+ },
+ {
+  "split": "held",
+  "what": "lid",
+  "n": 60,
+  "should_accept": 34,
+  "false_refusal": 0,
+  "should_refuse": 26,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 34
+   },
+   "missing": {
+    "right": 10
+   },
+   "off": {
+    "right": 6
+   },
+   "not_closed": {
+    "right": 4
+   },
+   "one_edge_open": {
+    "right": 6
+   }
+  },
+  "err_n": 34,
+  "err_median": 0.0224,
+  "err_p99": 0.0551,
+  "err_max": 0.0578,
+  "cpu_ms_per_picture": 14,
+  "cpu_ms_worst": 21,
+  "pictures": 4,
+  "cpu_ms_per_look": 56,
+  "cpu_ms_per_look_worst": 86,
+  "wrong": []
+ },
+ {
+  "split": "held",
+  "what": "lid_bed",
+  "n": 40,
+  "should_accept": 26,
+  "false_refusal": 1,
+  "should_refuse": 14,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 25,
+    "false_refusal": 1
+   },
+   "off": {
+    "right": 7
+   },
+   "missing": {
+    "right": 7
+   }
+  },
+  "err_n": 25,
+  "err_median": 0.0208,
+  "err_p99": 0.077,
+  "err_max": 0.0865,
+  "cpu_ms_per_picture": 11,
+  "cpu_ms_worst": 22,
+  "pictures": 4,
+  "cpu_ms_per_look": 45,
+  "cpu_ms_per_look_worst": 88,
+  "wrong": [
+   [
+    1029,
+    "false_refusal",
+    "good",
+    "lid lies 1.02 mm off, limit 1.0"
+   ]
+  ]
+ },
+ {
+  "split": "held",
+  "what": "bed_clear",
+  "n": 40,
+  "should_accept": 22,
+  "false_refusal": 4,
+  "should_refuse": 18,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "product_left": {
+    "right": 6
+   },
+   "good": {
+    "right": 18,
+    "false_refusal": 4
+   },
+   "blob": {
+    "right": 8
+   },
+   "strand": {
+    "right": 4
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 39,
+  "cpu_ms_worst": 51,
+  "pictures": 6,
+  "cpu_ms_per_look": 237,
+  "cpu_ms_per_look_worst": 304,
+  "wrong": [
+   [
+    1003,
+    "false_refusal",
+    "good",
+    "something on the bed at x 55.7 y 90.6, about 8 mm2"
+   ],
+   [
+    1010,
+    "false_refusal",
+    "good",
+    "something on the bed at x 163.3 y 153.3, about 9 mm2"
+   ],
+   [
+    1023,
+    "false_refusal",
+    "good",
+    "something on the bed at x 162.6 y 9.8, about 133 mm2"
+   ],
+   [
+    1034,
+    "false_refusal",
+    "good",
+    "something on the bed at x 59.8 y 131.6, about 8 mm2"
+   ]
+  ]
+ },
+ {
+  "split": "held",
+  "what": "comb",
+  "n": 80,
+  "should_accept": 36,
+  "false_refusal": 0,
+  "should_refuse": 44,
+  "false_accept": 1,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "used_strip": {
+    "right": 19
+   },
+   "bridge": {
+    "right": 5
+   },
+   "stub": {
+    "right": 3
+   },
+   "good": {
+    "right": 36
+   },
+   "missing": {
+    "right": 6
+   },
+   "plastic": {
+    "right": 3
+   },
+   "solder": {
+    "right": 5
+   },
+   "burnt": {
+    "right": 2,
+    "false_accept": 1
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 6,
+  "cpu_ms_worst": 8,
+  "pictures": 4,
+  "cpu_ms_per_look": 24,
+  "cpu_ms_per_look_worst": 33,
+  "wrong": [
+   [
+    1054,
+    "false_accept",
+    "burnt",
+    ""
+   ]
+  ]
+ },
+ {
+  "what": "calibrate",
+  "split": "unseen",
+  "camera": 0,
+  "width": 1920,
+  "ok": false,
+  "rms_px": 0.61,
+  "error_mm": 0.028
+ },
+ {
+  "what": "calibrate",
+  "split": "unseen",
+  "camera": 1,
+  "width": 1280,
+  "ok": true,
+  "rms_px": 0.41,
+  "error_mm": 0.022
+ },
+ {
+  "what": "calibrate",
+  "split": "unseen",
+  "camera": 2,
+  "width": 1920,
+  "ok": false,
+  "rms_px": 0.72,
+  "error_mm": 0.014
+ },
+ {
+  "what": "calibrate",
+  "split": "unseen",
+  "camera": 3,
+  "width": 1280,
+  "ok": true,
+  "rms_px": 0.44,
+  "error_mm": 0.022
+ },
+ {
+  "split": "unseen",
+  "what": "part",
+  "n": 120,
+  "should_accept": 48,
+  "false_refusal": 4,
+  "should_refuse": 67,
+  "false_accept": 1,
+  "grey": 1,
+  "lookalike": 4,
+  "by": {
+   "missing": {
+    "right": 43,
+    "false_accept": 1
+   },
+   "good": {
+    "right": 44,
+    "false_refusal": 4,
+    "grey": 1
+   },
+   "too_far": {
+    "right": 6
+   },
+   "wrong_part": {
+    "right": 15
+   },
+   "turned": {
+    "right": 2
+   },
+   "lookalike": {
+    "lookalike": 4
+   }
+  },
+  "err_n": 44,
+  "err_median": 0.0432,
+  "err_p99": 0.1614,
+  "err_max": 0.1713,
+  "cpu_ms_per_picture": 100,
+  "cpu_ms_worst": 703,
+  "pictures": 1,
+  "cpu_ms_per_look": 101,
+  "cpu_ms_per_look_worst": 703,
+  "wrong": [
+   [
+    2005,
+    "false_refusal",
+    "good",
+    "U2 lies 0.44 mm off, limit 0.40"
+   ],
+   [
+    2028,
+    "false_accept",
+    "missing",
+    ""
+   ],
+   [
+    2038,
+    "false_refusal",
+    "good",
+    "U1 looks like a ESP32C3_MINI, not a RP2040_ZERO"
+   ],
+   [
+    2105,
+    "false_refusal",
+    "good",
+    "J2N lies about 2.5 mm off, one step of its pads"
+   ],
+   [
+    2117,
+    "false_refusal",
+    "good",
+    "U2 lies 0.56 mm off, limit 0.40"
+   ]
+  ]
+ },
+ {
+  "split": "unseen",
+  "what": "tray",
+  "n": 24,
+  "should_accept": 12,
+  "false_refusal": 0,
+  "should_refuse": 12,
+  "false_accept": 1,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 12
+   },
+   "missing_peg": {
+    "right": 4
+   },
+   "blocked_pocket": {
+    "right": 2
+   },
+   "string": {
+    "right": 3
+   },
+   "stray": {
+    "false_accept": 1,
+    "right": 2
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 318,
+  "cpu_ms_worst": 410,
+  "pictures": 7,
+  "cpu_ms_per_look": 2208,
+  "cpu_ms_per_look_worst": 2784,
+  "wrong": [
+   [
+    3017,
+    "false_accept",
+    "stray",
+    ""
+   ]
+  ]
+ },
+ {
+  "split": "unseen",
+  "what": "wire",
+  "n": 40,
+  "should_accept": 22,
+  "false_refusal": 4,
+  "should_refuse": 18,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 18,
+    "false_refusal": 4
+   },
+   "absent": {
+    "right": 6
+   },
+   "off_pad": {
+    "right": 10
+   },
+   "wrong_side": {
+    "right": 2
+   }
+  },
+  "err_n": 18,
+  "err_median": 0.0377,
+  "err_p99": 0.1011,
+  "err_max": 0.1071,
+  "cpu_ms_per_picture": 123,
+  "cpu_ms_worst": 317,
+  "pictures": 3,
+  "cpu_ms_per_look": 478,
+  "cpu_ms_per_look_worst": 1550,
+  "wrong": [
+   [
+    1004,
+    "false_refusal",
+    "good",
+    "wire KEY#0 is not where it should be between (73, 84) and (62, 77) (31% seen)"
+   ],
+   [
+    1008,
+    "false_refusal",
+    "good",
+    "wire BOOT#0 is not where it should be between (74, 61) and (53, 58) (26% seen)"
+   ],
+   [
+    1024,
+    "false_refusal",
+    "good",
+    "wire passes 0.40 mm beside L5.VDD; wire 5V#1 is not where it should be between (30, 48) an"
+   ],
+   [
+    1039,
+    "false_refusal",
+    "good",
+    "wire 5V#1 is not where it should be between (5, 45) and (13, 40) (0% seen)"
+   ]
+  ]
+ },
+ {
+  "split": "unseen",
+  "what": "lid",
+  "n": 30,
+  "should_accept": 15,
+  "false_refusal": 3,
+  "should_refuse": 15,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "missing": {
+    "right": 4
+   },
+   "off": {
+    "right": 8
+   },
+   "one_edge_open": {
+    "right": 2
+   },
+   "good": {
+    "right": 12,
+    "false_refusal": 3
+   },
+   "not_closed": {
+    "right": 1
+   }
+  },
+  "err_n": 12,
+  "err_median": 0.0244,
+  "err_p99": 0.2292,
+  "err_max": 0.253,
+  "cpu_ms_per_picture": 14,
+  "cpu_ms_worst": 18,
+  "pictures": 4,
+  "cpu_ms_per_look": 56,
+  "cpu_ms_per_look_worst": 71,
+  "wrong": [
+   [
+    1005,
+    "false_refusal",
+    "good",
+    "the edges do not fit one flat lid (0.24 mm)"
+   ],
+   [
+    1018,
+    "false_refusal",
+    "good",
+    "no lid found (5 of 8 edges)"
+   ],
+   [
+    1022,
+    "false_refusal",
+    "good",
+    "the edges do not fit one flat lid (0.24 mm)"
+   ]
+  ]
+ },
+ {
+  "split": "unseen",
+  "what": "lid_bed",
+  "n": 20,
+  "should_accept": 13,
+  "false_refusal": 3,
+  "should_refuse": 7,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "missing": {
+    "right": 3
+   },
+   "off": {
+    "right": 4
+   },
+   "good": {
+    "false_refusal": 3,
+    "right": 10
+   }
+  },
+  "err_n": 10,
+  "err_median": 0.03,
+  "err_p99": 0.0446,
+  "err_max": 0.0454,
+  "cpu_ms_per_picture": 14,
+  "cpu_ms_worst": 20,
+  "pictures": 4,
+  "cpu_ms_per_look": 57,
+  "cpu_ms_per_look_worst": 82,
+  "wrong": [
+   [
+    1003,
+    "false_refusal",
+    "good",
+    "no lid found (4 of 8 edges)"
+   ],
+   [
+    1013,
+    "false_refusal",
+    "good",
+    "no lid found (4 of 8 edges)"
+   ],
+   [
+    1019,
+    "false_refusal",
+    "good",
+    "the edges do not fit one flat lid (0.35 mm)"
+   ]
+  ]
+ },
+ {
+  "split": "unseen",
+  "what": "bed_clear",
+  "n": 20,
+  "should_accept": 7,
+  "false_refusal": 1,
+  "should_refuse": 13,
+  "false_accept": 3,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "strand": {
+    "right": 5,
+    "false_accept": 2
+   },
+   "blob": {
+    "false_accept": 1,
+    "right": 2
+   },
+   "product_left": {
+    "right": 3
+   },
+   "good": {
+    "right": 6,
+    "false_refusal": 1
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 52,
+  "cpu_ms_worst": 60,
+  "pictures": 6,
+  "cpu_ms_per_look": 313,
+  "cpu_ms_per_look_worst": 360,
+  "wrong": [
+   [
+    1001,
+    "false_accept",
+    "blob",
+    ""
+   ],
+   [
+    1004,
+    "false_accept",
+    "strand",
+    ""
+   ],
+   [
+    1012,
+    "false_accept",
+    "strand",
+    ""
+   ],
+   [
+    1014,
+    "false_refusal",
+    "good",
+    "something on the bed at x 9.6 y 12.3, about 102 mm2"
+   ]
+  ]
+ },
+ {
+  "split": "unseen",
+  "what": "comb",
+  "n": 30,
+  "should_accept": 16,
+  "false_refusal": 16,
+  "should_refuse": 14,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "false_refusal": 16
+   },
+   "bridge": {
+    "right": 2
+   },
+   "stub": {
+    "right": 2
+   },
+   "used_strip": {
+    "right": 3
+   },
+   "burnt": {
+    "right": 3
+   },
+   "plastic": {
+    "right": 2
+   },
+   "solder": {
+    "right": 1
+   },
+   "missing": {
+    "right": 1
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 8,
+  "cpu_ms_worst": 12,
+  "pictures": 4,
+  "cpu_ms_per_look": 32,
+  "cpu_ms_per_look_worst": 49,
+  "wrong": [
+   [
+    1000,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1001,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1002,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1003,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1004,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1005,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1008,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1010,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1011,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1014,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1016,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1018,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1021,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1022,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 1: dirty or missing, 2: dirty or missing, 3: dirty or missing"
+   ],
+   [
+    1024,
+    "false_refusal",
+    "good",
+    "post 0: dirty or missing, 2: dirty or missing, 3: dirty or missing, 4: dirty or missing"
+   ],
+   [
+    1028,
+    "false_refusal",
+    "good",
+    "post 0: something in the gap, 1: dirty or missing, 2: dirty or missing, 3: dirty or missin"
+   ]
+  ]
+ }
+]

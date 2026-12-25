@@ -1,0 +1,63 @@
+* Comb post to iron tip. Drive alternates 0.2 V / 0 V every 20 ms, sampled in the heater gap at the end of each phase.
+.param rj=1g ileak=0 fm=50 ph=0 riso=1meg ron=70
+Vph ph 0 PULSE(0 3.3 20m 1u 1u 19.99m 40m)
+Rph ph d 1230
+Rsh d 0 77
+Rs d f 1000
+Rmf f pf {ron}
+Rwire pf w 0.5
+* rj = enamel (open) or wetted joint (closed)
+Rj w tip {rj}
+* iron sleeve: 1k to 0 V, power diodes, 50 Hz leakage, element insulation riso to the switched 24 V, 3 mV thermal volts
+Vth tip slv DC 3m
+Rt slv 0 1000
+Dt1 slv 0 D5408
+Dt2 0 slv D5408
+Ileak 0 slv SIN(0 {ileak} {fm} 0 0 {ph})
+Vheat h 0 PULSE(0 24 3m 1u 1u 13m 20m)
+Riso h slv {riso}
+Ra slv a3 4700
+Ca a3 0 10n
+Da1 a3 vdd BAV99
+Da2 0 a3 BAV99
+Rad a3 0 710k
+Vdd vdd 0 3.3
+.model BAV99 D(IS=2.5n N=1.8 RS=0.8 BV=75)
+.model D5408 D(IS=20n N=1.9 RS=0.02 BV=1000)
+.control
+echo CASE rj ileak fm ron dv_mv heater_on_mv
+foreach r 1g 0.5 200 1000
+  foreach l 0 10u 100u
+    foreach f 50 50.5
+      alterparam rj=$r
+      alterparam ileak=$l
+      alterparam fm=$f
+      reset
+      tran 20u 90m
+      meas tran von find v(a3) at=39.5m
+      meas tran voff find v(a3) at=59.5m
+      meas tran vhot find v(a3) at=55m
+      let dv=(von-voff)*1000
+      let hot=(vhot-voff)*1000
+      echo ROW $r $l $f 70 $&dv $&hot
+      destroy all
+    end
+  end
+end
+foreach r 1g 0.5
+  alterparam rj=$r
+  alterparam ileak=10u
+  alterparam fm=50
+  alterparam ron=160
+  reset
+  tran 20u 90m
+  meas tran von find v(a3) at=39.5m
+  meas tran voff find v(a3) at=59.5m
+  meas tran vhot find v(a3) at=55m
+  let dv=(von-voff)*1000
+  let hot=(vhot-voff)*1000
+  echo ROW $r 10u 50 160 $&dv $&hot
+end
+quit
+.endc
+.end

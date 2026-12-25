@@ -1,0 +1,16 @@
+SYNTHETIC PICTURES ONLY. These numbers measure the program against drawings made by render.py.
+They do not prove how it behaves on real photos. No real photo has been used.
+
+
+HELD-OUT SET: same family of looks as the tuning set, other random numbers, wider noise, blur and glare, other cameras
+calibrate(), 4 cameras: accepted 0.6 px, worst error 0.049 mm; accepted 0.49 px, worst error 0.011 mm; accepted 0.59 px, worst error 0.01 mm; accepted 0.44 px, worst error 0.009 mm
+check        wrongly refused  wrongly accepted (95% limit)  error mm: median     p99     max  cases  ms/look here  Pi 4 guess, s
+part              0 of 37           0 of 41          7.0%             0.037   0.124   0.125     37           133      0.5-0.8
+          not counted: 0 within 0.05 mm of a limit, 2 look-alike parts that no picture can tell apart
+tray              2 of 10           1 of 14         29.7%                 -       -       -      0          1553      6.2-9.3
+          wrong: stray#6004 accepted; good#6018 refused; good#6020 refused
+wire              0 of 25           0 of 15         18.1%             0.040   0.078   0.081     25           307      1.2-1.8
+
+The three revision C jobs (air_node, glow_tile, macro_pad) as they were in ../jobs when this was run, drawn in the held-out looks, cases from 6000 on, run once after the review's changes.
+Position error: part = worst pad of an accepted part; wire = worst joint of an accepted wire; lid = centre of an accepted lid. A part accepted with a pad more than 0.20 mm wrong counts as wrongly accepted.
+Times: CPU time of one core on this computer for all pictures of one look, without taking the pictures or unpacking JPEG. The Pi 4 column is that time x 4 to 6, an assumption, not a measurement.

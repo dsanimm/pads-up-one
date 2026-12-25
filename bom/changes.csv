@@ -1,0 +1,10 @@
+id,change,formula,condition
+P5,"Two plastic-body door switches (S05), 12.00 each",OLD:S05-S05,One per door; opening the door pushes the plunger; positive opening confirmed; NO contact cross-checked
+P6,Same GFCI from the maker's shop (S18),OLD:S18-S18,Manual-reset version only; must stay off after the plug is pulled
+P4,"Two automotive relays with terminals (S12, S32) for the single heater relay",OLD:S12-S12-S32,"Bed alone on one, hotend + iron on the other; 28 V DC rating read first; separate driver from the loop; dead-rail check at every start"
+P3,24 V smoke detector (S06) and supervision relay (S31) for the mains alarm pair,OLD:S06+OLD:S07-S06-S31,"Supervised supply, contact that opens on alarm, recent date, under 38 C at the ceiling, room alarm fitted"
+P12,"Cheaper PETG, 2 x 15.99 (M07)",OLD:M07-M07,"Filament only, plates stay aluminium; dry it, test print; no heater, mains or beam-load parts"
+added,"Room smoke alarm (S33), mandatory, was unpriced",0-S33,"Listed, own battery and sounder, on the room ceiling"
+added,"Concrete pavers (S34), was unpriced",0-S34,300 mm clear of anything combustible
+rev C,"Parts the design review made necessary (needle, idler, knife, chute, strip base, meter board, drivers)",0-H26-H27-H28-H29-H30-E15-E16-E17,All EST; fixes for 14 review findings
+H9,Commissioning buzzer (S35),0-S35,"A rule, not a saving: press start again every 15 min until all safety tests and 50 supervised hours are done"

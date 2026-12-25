@@ -1,0 +1,26 @@
+Looks on the three final products, 25 December. Drawn pictures only, held-out looks. This is the newest result: look.py finds bright bodies (WS2812B) by their four edges since then.
+RESULTS.txt and RESULTS_revC.txt were made before that change.
+Three numbers: accepted at the first look, within two looks, within three looks (the second and third stand 6 mm beside the first). Only 'good' should be accepted.
+look-alike: another part of the same outline. No picture can tell those apart, the electrical test has to.
+
+PARTS
+C1206          good: accepted 39 40 40 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 1 1 1 of 14 | look-alike: accepted 26 26 26 of 26 | 
+CLIP_N         good: accepted 33 39 39 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 19 | look-alike: accepted 18 21 21 of 21 | 
+CLIP_P         good: accepted 32 39 40 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 18 | look-alike: accepted 20 22 22 of 22 | 
+ESP32C3_MINI   good: accepted 39 40 40 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 40 | 
+LED1206        good: accepted 40 40 40 of 40 | missing: accepted 0 1 1 of 40 | far: accepted 1 1 1 of 40 | wrong: accepted 1 1 1 of 11 | look-alike: accepted 27 29 29 of 29 | 
+OLED096        good: accepted 39 39 39 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 40 | 
+PTC1206        good: accepted 39 39 39 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 1 1 of 40 | wrong: accepted 2 2 2 of 11 | look-alike: accepted 28 29 29 of 29 | 
+R1206          good: accepted 35 35 37 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 4 5 5 of 9 | look-alike: accepted 27 29 30 of 31 | 
+RP2040_ZERO    good: accepted 40 40 40 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 40 | 
+SHT31_BRK      good: accepted 39 40 40 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 1 of 40 | wrong: accepted 0 0 0 of 40 | 
+SS14_1206      good: accepted 36 38 39 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 2 2 2 of 10 | look-alike: accepted 28 29 29 of 30 | 
+TACT6          good: accepted 40 40 40 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 40 | 
+WS2812B        good: accepted 39 39 39 of 40 | missing: accepted 0 0 0 of 40 | far: accepted 0 0 0 of 40 | wrong: accepted 0 0 0 of 40 | 
+all            good: accepted 490 508 512 of 520 | missing: accepted 0 1 1 of 520 | far: accepted 1 2 3 of 520 | wrong: accepted 10 11 11 of 332 | look-alike: accepted 174 185 186 of 188 | 
+
+WIRES (new cases from the test set, held-out looks)
+absent accepted 0 0 0 of 9
+good accepted 44 45 45 of 45
+off_pad accepted 0 0 0 of 13
+wrong_side accepted 0 0 0 of 13

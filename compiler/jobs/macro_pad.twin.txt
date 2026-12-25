@@ -1,0 +1,52 @@
+macro_pad: JOB PROVEN (simulation only)   {'wires': 14, 'post_joints': 14, 'product_joints': 32, 'joints_planned': 46, 'parts': 11, 'wire_m': 2.073, 'pegs': 53, 'lid_height_used': 10.85}
+wire heights above the deck, worst of friction 0/0.175/0.35: {'frictions': [0.0, 0.175, 0.35], 'gate_entries': 32, 'highest_at_gate': 1.464, 'median_at_gate': 0.792, 'over_straight': 0, 'highest_wire': 2.527, 'needle_over_wires': 471, 'least_gap_over_wire': 0.251}
+  wire GND#0: post6 -> SW3.2 -> SW6.2 -> D2.2 -> U1.GND -> SW5.2 -> SW2.2 -> SW1.2 -> SW4.2 -> D1.2  391.1 mm 0.2128 ohm
+  wire L1#0: post24 -> R1.1 -> U1.IO6  137.3 mm 0.0747 ohm
+  wire K2#0: post9 -> SW2.1 -> U1.IO4  171.8 mm 0.0935 ohm
+  wire 5V#0: post27 -> U1.5V  59.8 mm 0.0325 ohm
+  wire K1#0: post7 -> SW1.1 -> U1.IO3  203.9 mm 0.1109 ohm
+  wire K3#0: post8 -> SW3.1 -> U1.IO27  144.7 mm 0.0787 ohm
+  wire K4#0: post17 -> SW4.1 -> U1.IO2  192.9 mm 0.1049 ohm
+  wire K5#0: post16 -> SW5.1 -> U1.IO5  151.0 mm 0.0822 ohm
+  wire K6#0: post15 -> SW6.1 -> U1.IO26  120.1 mm 0.0654 ohm
+  wire L1K#0: post21 -> D1.1 -> R1.2  132.4 mm 0.072 ohm
+  wire L2K#0: post23 -> D2.1 -> R2.2  64.1 mm 0.0349 ohm
+  wire L2#0: post22 -> R2.1 -> U1.IO15  60.1 mm 0.0327 ohm
+  wire TXD#0: post25 -> U1.IO0  127.2 mm 0.0692 ohm
+  wire RXD#0: post26 -> U1.IO1  116.4 mm 0.0633 ohm
+time: assembly 20.8 min + bed cooling 19.8 min, attended waits not counted
+  moves: trapezoids, full stop between moves; limits mm/s, mm/s2 X 200/2000, Y 150/1000, Z 12/150
+  moves          502.4 s  
+  TIP_CLEAN       91.4 s  two dabs in brass wool; plus travel out and back
+  JOINT post      84.0 s  0.3 drop + 0.7 feed + 3.0 fixed dwell (no meter yet) + 0.5 lift + 1.5 freeze
+  JOINT hole      79.2 s  0.3 drop + up to 4.5 contact (3 mm, then 6 mm of solder) + 0.3 lift + 1.5 freeze
+  TUG             55.2 s  lock 0.2, 0.3 mm out and back, 0.5 recording
+  TABLE           55.0 s  28BYJ-48 at 15 rpm through 4:1 = 22 deg/s, 90 deg typical, backlash approach
+  JOINT pad       54.0 s  0.3 drop + 0.5 feed + 1.7 enamel break + 0.5 wet + 0.3 lift + 1.2 freeze
+  LOOK            43.5 s  settle 0.5, exposure, vision on the host
+  JOINT small     32.0 s  as pad, less copper to heat: 1.4 break, 1.0 freeze
+  BIT             31.2 s  park, pull off, pick up, check; plus travel out and back
+  SELFTEST        28.0 s  one i2c read or current step; Wi-Fi 6, press 4
+  PRESS           27.0 s  press, dwell, release
+  EJECT           24.5 s  22 mm drop, ram stroke, gate held 3 s
+  WIRE_FEED       14.0 s  idler servo 0.2 + settle; plus length at 10 mm/s
+  COMB_FLASH      13.5 s  reset, sync, erase, verify; plus image at 40 kB/s (460800 baud)
+  TOOL_DOWN       12.8 s  9 g servo, 12 mm
+  WIRE_SNIP       11.2 s  blade servo out and back
+  KNIFE_CUT       11.2 s  approach and retract; plus length at 10 mm/s
+  NEEDLE_SIDE     10.0 s  12 deg rock between stops
+  TOOL_UP          9.9 s  spring return
+  VACUUM           9.6 s  valve + pressure settle
+  VERIFY           9.6 s  mux settle + 10 averaged readings
+  ROTATE           9.2 s  90 deg typical
+  COMB_SHORTS      8.4 s  32 rows x 32 columns at 0.5 ms
+  LID_FREE         8.0 s  carriage A bumper out and back
+  WIRE_FREE        6.4 s  servo stroke
+  COMB_CHECK       2.0 s  32-way matrix twice, one photo
+  COMB_POWER       2.0 s  ramp and current check
+yield, Monte Carlo 200000 products, 46 joints, 11 parts (d=0.97 r=0.8 final test 0.9 pick fail 0.02); all inputs are guesses until coupons are run
+  p      first pass  good    (exact)  reject  escape  reworks/unit
+   1.0%     50.5%   97.8%   97.8%    2.0%   0.18%  0.44
+   2.0%     31.6%   96.2%   96.2%    3.5%   0.30%  0.89
+   3.0%     19.8%   94.5%   94.5%    5.0%   0.46%  1.34
+   5.0%      7.5%   91.3%   91.3%    8.0%   0.69%  2.23

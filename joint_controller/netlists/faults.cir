@@ -1,0 +1,30 @@
+* What the clamps see: a 5 V product net on the sense bus, and 24 V reaching the iron sleeve through failed insulation (rf)
+.param vp=5 rf=1k
+.model BAV99 D(IS=2.5n N=1.8 RS=0.8 BV=75)
+.model D5408 D(IS=20n N=1.9 RS=0.02 BV=1000)
+Vdd vdd 0 3.3
+Vp post 0 {vp}
+Rm post sbus 70
+Rs sbus sn 4700
+D1 sn vdd BAV99
+D2 0 sn BAV99
+Rad sn 0 3meg
+V24 h 0 24
+Rf h slv {rf}
+Rt slv 0 1000
+Dt1 slv 0 D5408
+Dt2 0 slv D5408
+.control
+op
+echo ROW sense_pin_V $&v(sn) pin_rail_uA
+print v(sn) i(Vdd) i(Vp)
+foreach r 1meg 10k 100 2
+  alterparam rf=$r
+  reset
+  op
+  let i=-i(V24)
+  echo ROW rf=$r sleeve_V=$&v(slv) amps=$&i
+end
+quit
+.endc
+.end

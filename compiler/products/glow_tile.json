@@ -1,0 +1,238 @@
+{
+ "name": "glow_tile",
+ "size": [
+  100,
+  90,
+  17
+ ],
+ "volts": 5,
+ "up": "+Y",
+ "about": "Wi-Fi colour light tile: eight addressable LEDs behind a printed diffuser, one button, USB power",
+ "parts": {
+  "L1": {
+   "type": "WS2812B",
+   "at": [
+    17,
+    24
+   ],
+   "rot": 0
+  },
+  "L2": {
+   "type": "WS2812B",
+   "at": [
+    37,
+    24
+   ],
+   "rot": 0
+  },
+  "L3": {
+   "type": "WS2812B",
+   "at": [
+    57,
+    24
+   ],
+   "rot": 0
+  },
+  "L4": {
+   "type": "WS2812B",
+   "at": [
+    77,
+    24
+   ],
+   "rot": 0
+  },
+  "L5": {
+   "type": "WS2812B",
+   "at": [
+    17,
+    50
+   ],
+   "rot": 180
+  },
+  "L6": {
+   "type": "WS2812B",
+   "at": [
+    37,
+    50
+   ],
+   "rot": 180
+  },
+  "L7": {
+   "type": "WS2812B",
+   "at": [
+    57,
+    50
+   ],
+   "rot": 180
+  },
+  "L8": {
+   "type": "WS2812B",
+   "at": [
+    77,
+    50
+   ],
+   "rot": 180
+  },
+  "U1": {
+   "type": "ESP32C3_MINI",
+   "at": [
+    50,
+    76.75
+   ]
+  },
+  "SW1": {
+   "type": "TACT6",
+   "at": [
+    80,
+    74
+   ],
+   "slack": 5
+  },
+  "C1": {
+   "type": "C1206",
+   "at": [
+    70,
+    66
+   ],
+   "slack": 12
+  }
+ },
+ "nets": [
+  {
+   "name": "GND",
+   "kind": "gnd",
+   "amps": 0.45,
+   "pins": [
+    "U1.GND",
+    "SW1.2",
+    "C1.1",
+    "L1.GND",
+    "L2.GND",
+    "L3.GND",
+    "L4.GND",
+    "L5.GND",
+    "L6.GND",
+    "L7.GND",
+    "L8.GND"
+   ]
+  },
+  {
+   "name": "5V",
+   "kind": "supply",
+   "amps": 0.45,
+   "pins": [
+    "U1.5V",
+    "C1.2",
+    "L1.VDD",
+    "L2.VDD",
+    "L3.VDD",
+    "L4.VDD",
+    "L5.VDD",
+    "L6.VDD",
+    "L7.VDD",
+    "L8.VDD"
+   ]
+  },
+  {
+   "name": "D0",
+   "pins": [
+    "U1.IO5",
+    "L5.DIN"
+   ]
+  },
+  {
+   "name": "D1",
+   "pins": [
+    "L5.DOUT",
+    "L6.DIN"
+   ]
+  },
+  {
+   "name": "D2",
+   "pins": [
+    "L6.DOUT",
+    "L7.DIN"
+   ]
+  },
+  {
+   "name": "D3",
+   "pins": [
+    "L7.DOUT",
+    "L8.DIN"
+   ]
+  },
+  {
+   "name": "D4",
+   "pins": [
+    "L8.DOUT",
+    "L4.DIN"
+   ]
+  },
+  {
+   "name": "D5",
+   "pins": [
+    "L4.DOUT",
+    "L3.DIN"
+   ]
+  },
+  {
+   "name": "D6",
+   "pins": [
+    "L3.DOUT",
+    "L2.DIN"
+   ]
+  },
+  {
+   "name": "D7",
+   "pins": [
+    "L2.DOUT",
+    "L1.DIN"
+   ]
+  },
+  {
+   "name": "KEY",
+   "pins": [
+    "U1.IO4",
+    "SW1.1"
+   ]
+  },
+  {
+   "name": "TXD",
+   "pins": [
+    "U1.IO21"
+   ]
+  },
+  {
+   "name": "RXD",
+   "pins": [
+    "U1.IO20"
+   ]
+  },
+  {
+   "name": "BOOT",
+   "pins": [
+    "U1.IO9"
+   ]
+  }
+ ],
+ "flash": {
+  "pwr": "5V",
+  "gnd": "GND",
+  "tx": "TXD",
+  "rx": "RXD",
+  "boot": "BOOT",
+  "image_mb": 1.2
+ },
+ "tests": [
+  "SW1 press",
+  "L1 current step",
+  "L2 current step",
+  "L3 current step",
+  "L4 current step",
+  "L5 current step",
+  "L6 current step",
+  "L7 current step",
+  "L8 current step",
+  "Wi-Fi beacon"
+ ]
+}

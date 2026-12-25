@@ -1,0 +1,9 @@
+id,item,qty,unit,unit_usd,ext_usd,price_status,basis
+C1,Copper wire 0.2 mm,2.6,m,0.0819,0.21,estimate,2.17 m routed for air_node + coupon and scrap
+C2,Solder 0.4 mm,0.8,g,0.12,0.10,estimate,"about 1 mm3 per joint, doubled for posts, wiping and coupon"
+C3,PETG,115,g,0.01599,1.84,estimate,"tray + lid are 114.7 cm3 in CAD = 146 g if solid; light infill, plus purge"
+C4,Iron tip wear,55,joint,0.0019,0.10,estimate,"3.80 tip, 2000 joints assumed"
+C5,Wire nozzle wear,55,joint,0.001377,0.08,estimate,"13.77 nozzle, 10000 joints assumed"
+C6,Comb board,1,job,0.4,0.40,estimate,"clip-in strip of 32 posts, one per product because tails stay on it"
+C7,"Wiper, blade, cup wear",1,job,0.05,0.05,estimate,allowance
+C8,Electricity,0.7,kWh,0.18,0.13,estimate,"about 4 h print, 1.5 h assembly; use your own tariff"

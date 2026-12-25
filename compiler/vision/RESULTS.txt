@@ -1,0 +1,44 @@
+SYNTHETIC PICTURES ONLY. These numbers measure the program against drawings made by render.py.
+They do not prove how it behaves on real photos. No real photo has been used.
+
+
+HELD-OUT SET: same family of looks as the tuning set, other random numbers, wider noise, blur and glare, other cameras
+calibrate(), 4 cameras: accepted 0.6 px, worst error 0.049 mm; accepted 0.49 px, worst error 0.011 mm; accepted 0.59 px, worst error 0.01 mm; accepted 0.44 px, worst error 0.009 mm
+check        wrongly refused  wrongly accepted (95% limit)  error mm: median     p99     max  cases  ms/look here  Pi 4 guess, s
+part              5 of 104          1 of 128         3.7%             0.033   0.110   0.126    100           131      0.5-0.8
+          not counted: 2 within 0.05 mm of a limit, 6 look-alike parts that no picture can tell apart
+          wrong: good#2054 refused; good#2129 refused; good#2143 refused; wrong_part#2158 accepted; good#2181 refused; good#2218 refused
+tray              0 of 33           2 of 27         21.5%                 -       -       -      0          1931      7.7-11.6
+          wrong: string#3017 accepted; stray#3030 accepted
+wire              1 of 44           4 of 36         23.6%             0.039   0.506   0.610     45           471      1.9-2.8
+          wrong: off_pad#1009 accepted; wrong_side#1016 accepted; good#1022 refused; wrong_side#1039 accepted; off_pad#1051 accepted
+lid               0 of 34           0 of 26         10.9%             0.022   0.055   0.058     34            56      0.2-0.3
+lid_bed           1 of 26           0 of 14         19.3%             0.021   0.077   0.086     25            45      0.2-0.3
+          wrong: good#1029 refused
+bed_clear         4 of 22           0 of 18         15.3%                 -       -       -      0           237      0.9-1.4
+          wrong: good#1003 refused; good#1010 refused; good#1023 refused; good#1034 refused
+comb              0 of 36           1 of 44         10.3%                 -       -       -      0            24      0.1-0.1
+          wrong: burnt#1054 accepted
+
+UNSEEN STYLE: white board with domed tinned pads, silver-flake or copper plastic, half of the ring light dead. Never used for tuning
+calibrate(), 4 cameras: REFUSED (fit used all the same) 0.61 px, worst error 0.028 mm; accepted 0.41 px, worst error 0.022 mm; REFUSED (fit used all the same) 0.72 px, worst error 0.014 mm; accepted 0.44 px, worst error 0.022 mm
+check        wrongly refused  wrongly accepted (95% limit)  error mm: median     p99     max  cases  ms/look here  Pi 4 guess, s
+part              4 of 48           1 of 67          6.9%             0.043   0.161   0.171     44           101      0.4-0.6
+          not counted: 1 within 0.05 mm of a limit, 4 look-alike parts that no picture can tell apart
+          wrong: good#2005 refused; missing#2028 accepted; good#2038 refused; good#2105 refused; good#2117 refused
+tray              0 of 12           1 of 12         33.9%                 -       -       -      0          2208      8.8-13.2
+          wrong: stray#3017 accepted
+wire              4 of 22           0 of 18         15.3%             0.038   0.101   0.107     18           478      1.9-2.9
+          wrong: good#1004 refused; good#1008 refused; good#1024 refused; good#1039 refused
+lid               3 of 15           0 of 15         18.1%             0.024   0.229   0.253     12            56      0.2-0.3
+          wrong: good#1005 refused; good#1018 refused; good#1022 refused
+lid_bed           3 of 13           0 of 7          34.8%             0.030   0.045   0.045     10            57      0.2-0.3
+          wrong: good#1003 refused; good#1013 refused; good#1019 refused
+bed_clear         1 of 7            3 of 13         49.5%                 -       -       -      0           313      1.3-1.9
+          wrong: blob#1001 accepted; strand#1004 accepted; strand#1012 accepted; good#1014 refused
+comb             16 of 16           0 of 14         19.3%                 -       -       -      0            32      0.1-0.2
+          wrong: good#1000 refused; good#1001 refused; good#1002 refused; good#1003 refused; good#1004 refused; good#1005 refused; good#1008 refused; good#1010 refused; good#1011 refused; good#1014 refused; good#1016 refused; good#1018 refused; good#1021 refused; good#1022 refused; good#1024 refused; good#1028 refused
+
+Fresh cases after an independent review: numbered from 1000 (part from 2000, because the first new run showed refusals that were then cured; tray from 3000), none looked at before. The review found faults the earlier cases hardly held, and those are now in the mix: every fourth part case is an empty chip pocket, lids open at one edge, strips used before. So the counts cannot be compared with RESULTS_run1 to run3. The wire check is told the true place of the parts +/-0.02 mm; on the machine it gets the less exact result of the part check. Known gaps: nothing between 0.18 and 0.32 mm off a pad, no part that stands too high, no missing gate, no extra wire, no scrap inside a pocket.
+Position error: part = worst pad of an accepted part; wire = worst joint of an accepted wire; lid = centre of an accepted lid. A part accepted with a pad more than 0.20 mm wrong counts as wrongly accepted.
+Times: CPU time of one core on this computer for all pictures of one look, without taking the pictures or unpacking JPEG. The Pi 4 column is that time x 4 to 6, an assumption, not a measurement.

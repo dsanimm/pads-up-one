@@ -1,0 +1,6 @@
+n,cut,formula,saves_usd,price_status,loses
+1,Refurbished donor instead of new (B),D01-86.00,83.00,seen,"86 is a refurbished price posted Apr-May 2026, not a current offer. Loses warranty and choice of condition; check bed and Z screws"
+2,"Enclosure frame from galvanised steel angle, one 1 m extrusion for the beam (A, B, C)",M01+S24-22.00-25.00,38.98,estimate,25 of angle is EST; 22 for one bar was seen. Loses squareness and easy door mounting; more drilling. Fire function unchanged
+3,"Steel sheet on the floor only, bare cement board elsewhere (A, B, C)",S26-X04,37.72,seen,"Walls stay non-combustible, but SPEC says metal lining: this is a deviation. Loses a wipe-clean surface and an earthed skin"
+4,"V-wheels on the 2040 instead of the MGN12 rail (A, B, C)",M02-16.00,28.00,estimate,16 for two wheel plates is EST. Loses stiffness under the iron and adds wheel flats and adjustment; only if tip deflection stays under 0.15 mm at 2 N
+5,Run Klipper on a PC you already own (B),D03+D04+D05,26.25,estimate,PC must stay awake for the whole job. S board heartbeat already covers a PC crash

@@ -1,0 +1,208 @@
+UNIT TESTS
+  ok    heat gate: 200k random requests, no pulse > 13 ms, every gap >= 3 ms
+  ok    iron 30 -> 380 C in 17 s, peak 392 C, holds 390 C (model: 1.8 J/K, 16 W loss)
+  ok    3 s of joint load dips the tip to 380 C
+  ok    heartbeat never pauses 100 ms
+  ok    open cartridge -> tc_open, heater off
+  ok    heater flat out without rise -> no_heating
+  ok    host silent 5 s -> iron off
+  ok    breakthrough at 600 ms -> held 100 ms, wet 400 ms, lift at 1100 ms
+  ok    80 ms flicker is not breakthrough
+  ok    path lost while wetting restarts the wait
+  ok    insulated -> no_break at the class limit
+  ok    path at once -> commoned by itself, long dwell
+  ok    flagged commoned -> long dwell
+  ok    commoned but no path at the end -> fail
+  ok    comb post -> fixed 2.5 s
+  ok    tip switch opens early -> tip_lost
+  ok    longest possible contact 5000 ms < 6000 ms safety trip
+  ok    hole: 3 mm at contact, 6 mm 680 ms after contact, 100 ms after breakthrough, lift at 2800 ms, 9.0 mm in all
+  ok    hole: breakthrough at any time from 1.0 to 4.6 s: lift is ordered by 4460 ms (limit 4500), always 2.1 s or more after the second step
+  ok    hole: too late a breakthrough fails with no_break and gets no second step
+  ok    hole: path lost while it fills: waits again, no third step
+  ok    hole: path comes back too late: contact_cap, lift ordered at 4500 ms
+  ok    hole on a commoned pad: second step at a fixed 1600 ms, contact 3720 ms
+  ok    hole: no_break after 3.0 mm, the dry reheat still gives the missing 6.0 mm
+  ok    hole: a later reheat gives no third step
+  ok    learner keeps the classes apart: blind dwell hole 3700 ms, pad 2000 ms
+  ok    learner: slow holes raise the blind dwell to 4500 ms, never over 4500
+  ok    unknown class is refused
+  ok    longest joint, warm-up and shared-net reading included, fits the 65 s that Klipper waits
+  ok    iron never lifts -> stuck_down, heater locked off, stop_machine
+  ok    slow enamel: first try no_break, told to reheat_dry, second try passes
+  ok    ladder order reheat_dry > reheat_solder > second_wire > replace_part > reject
+  ok    liquid time over 6 s skips to second_wire
+  ok    unsure -> firmware_test, never a reheat
+  ok    330 ohm reads 330.4
+  ok    10 k reads 10008.0
+  ok    open resistor fails
+  ok    1 uF reads 1.09
+  ok    10 uF reads 10.17
+  ok    100 uF reads 105.23
+  ok    missing capacitor fails
+  ok    100 nF is reported untestable, not passed
+  ok    no check possible is reported untested
+  ok    shared net without a reading from before the joint -> unsure
+  ok    32 posts, 496 pairs in 4.8 s (model time): finds the 0.05 ohm short and the 60 ohm leak, accepts the 4 ohm coil and an empty 1000 uF capacitor
+  ok    two posts of one net that are not joined -> open
+  ok    empty strip: 496 pairs open, all 32 posts reached by the meter
+  ok    strip with a solder bridge and a 120 ohm flux film is refused, both are named
+  ok    half of the switches dead: everything reads open, but the strip is not passed
+  ok    coupon: tip hum 3.7 mV accepted, 185.22 mV refused
+  ok    normal load stays on
+  ok    iron and meter refused while powered
+  ok    flash: bridge opens with power on and BOOT released
+  ok    bridge closes by itself
+  ok    selftest sends TEST D1 and passes the answer on
+  ok    silent product -> no_answer
+  ok    serial pin on a 5 V post is refused
+  ok    unknown command is named as such
+  ok    6 ms inrush rides through
+  ok    dead short off in 20 ms
+  ok    20 % over the limit off in 40 ms
+  ok    same post as supply and ground is refused
+  ok    garbage line is answered, not fatal
+  ok    shift-register words: 96 distinct, exactly one mux enabled, all off when idle
+  ok    no heartbeat before Klipper has said it is ready, whoever else asks for status
+  ok    host silent: last beat after 5000 ms, Pico S trips 0.5 s later
+  ok    Klipper shutdown (halt): last beat after 0 ms, iron off
+  ok    beats again when Klipper is ready again
+  ok    host dies with the iron down: heater off (stuck_down), last beat 4660 ms after contact
+  ok    flash with BOOT: the strap post is low when power comes back, then released
+  ok    bridge without a host ends after 8.2 s, then power is cycled so the new program starts
+  ok    flash without BOOT: the product RX post is low for 150 ms after power comes back, then it carries data
+  ok    a 5 s wait of the flash tool does not end the bridge; it ends 7.2 s after the last byte
+  ok    host dies while the product keeps talking: bridge ends after 17 s, heartbeat 3.0 s later
+  ok    powers up with all three relays open
+  ok    arms after the button and 2 s of good inputs with both rails dead
+  ok    normal chopped heating and a 5 s joint do not trip
+  ok    rails that stay live all the time do not trip: only the iron output is timed
+  ok    tip down: trips after 6005 ms (tip_down)
+  ok    iron on without a gap: trips after 2005 ms (iron_stuck_on)
+  ok    sleeve 431 C: trips after 0 ms (sleeve_hot)
+  ok    hotend 301 C: trips after 0 ms (hotend_hot)
+  ok    NaN reading: trips after 0 ms (sleeve_hot)
+  ok    sleeve thermocouple open: trips after 1500 ms (sleeve_sensor)
+  ok    hotend thermocouple open: trips after 1500 ms (hotend_sensor)
+  ok    heartbeat lost: trips after 500 ms (heartbeat)
+  ok    no airflow: trips after 1000 ms (airflow)
+  ok    door 1: trips after 20 ms (door1)
+  ok    door 2: trips after 20 ms (door2)
+  ok    E-stop: trips after 20 ms (loop_open)
+  ok    donor 24 V lost: trips after 20 ms (donor_24v_lost)
+  ok    bed rail dead (fuse, K2 or sense wire): trips after 1505 ms (bed_rail_dead)
+  ok    hotend rail dead: trips after 1505 ms (hot_rail_dead)
+  ok    iron gets hot but its output never reads live: trips after 6005 ms (iron_sense)
+  ok    stays latched for a minute after the fault clears
+  ok    button restarts, K1 first
+  ok    jammed button does not restart
+  ok    button taped down at power-up does not start
+  ok    no start with a door open
+  ok    no start while donor 24 V is still up
+  ok    donor 24 V never comes: gives up after 4960 ms
+  ok    start without airflow gives up after 120 s, K2 and K3 never close
+  ok    waits up to 2 min for Klipper with heat off, arms 2 s after its heartbeat
+  ok    chain: S03 for 1 s -> S01 seals, armed after 5.7 s
+  ok    chain: runs a minute with chopped heating
+  ok    chain: E-stop opens all; released, it stays off and no lock is set
+  ok    chain: restart works after an ordinary stop
+  ok    chain: door 2 is named, no false lock
+  ok    chain: button released after 30 ms does nothing
+  ok    chain: s01 welded -> contactor_stuck, heat off, start refused
+  ok    chain: k1 welded -> contactor_stuck, heat off, start refused
+  ok    chain: k2 bridged before the start -> k2_welded, start refused
+  ok    chain: k3 bridged before the start -> k3_welded, start refused
+  ok    chain: welded S04 does not restart the machine when a fault clears (S itself cannot see this weld)
+  ok    chain: NC contact of an open door bridged -> door1_bypassed, start refused
+  ok    chain: ... and it stays locked when the door closes
+  ok    chain: shorted iron MOSFET -> iron_stuck_on, sleeve stays cool
+  ok    chain: heartbeat stops -> all relays open after 500 ms
+  ok    chain: sense wire "bed" broken -> bed_rail_dead
+  ok    chain: sense wire "hot" broken -> hot_rail_dead
+  ok    chain: sense wire "iron" broken -> iron_sense
+  ok    chain: sense wire "donor" broken -> no_donor_24v
+  ok    chain: sense wire "air" broken -> airflow
+  ok    chain: sense wire "loop" broken -> start refused
+  ok    J gives up at 425 C, below the 430 C trip of S
+  ok    120k random steps: heat relays only when armed and never with a hot sleeve; only the button leaves TRIPPED
+126/126 passed
+
+RANDOM TRIALS. Rates come from the assumed model below, not from soldered joints. Electrical checks only: no camera, no load cell, no firmware test.
+FAIL = sent to the retry ladder; UNSURE = sent to the firmware test; PASS = shipped on. Brackets: 95 % sampling interval only (model error is larger).
+joint     class  parts already on net     n   FAIL                    UNSURE                  PASS                    main reasons
+good      pad                       0   600     0.33% [  0.1-  1.2]     0.00% [  0.0-  0.6]    99.67% [ 98.8- 99.9]   tug:tug_glitch 0.3%
+good      pad                       1   600     0.67% [  0.3-  1.7]     2.33% [  1.4-  3.9]    97.00% [ 95.3- 98.1]   verify:unsure 2.3%, tug:tug_glitch 0.5%, verify:part_open 0.2%
+good      pad                       2   600     0.33% [  0.1-  1.2]     9.67% [  7.6- 12.3]    90.00% [ 87.3- 92.2]   verify:unsure 9.7%, tug:tug_glitch 0.3%
+good      pad                       4   600     0.33% [  0.1-  1.2]    31.33% [ 27.8- 35.2]    68.33% [ 64.5- 71.9]   verify:unsure 31.3%, tug:tug_glitch 0.3%
+good      small                     0   600     0.50% [  0.2-  1.5]     0.00% [  0.0-  0.6]    99.50% [ 98.5- 99.8]   tug:tug_glitch 0.5%
+good      big                       0   600     0.83% [  0.4-  1.9]     0.00% [  0.0-  0.6]    99.17% [ 98.1- 99.6]   tug:tug_glitch 0.8%
+good      hole                      0   599     0.50% [  0.2-  1.5]     0.00% [  0.0-  0.6]    99.50% [ 98.5- 99.8]   joint:no_break 0.3%, tug:tug_glitch 0.2%  (1 draws dropped: not truly good)
+insulated hole                      0   600   100.00% [ 99.4-100.0]     0.00% [  0.0-  0.6]     0.00% [  0.0-  0.6]   joint:no_break 96.3%, joint:contact_cap 3.7%
+cold      hole                      0   600    67.67% [ 63.8- 71.3]     0.00% [  0.0-  0.6]    32.33% [ 28.7- 36.2]   tug:tug_glitch 66.7%, joint:no_break 1.0%
+unwetted  pad                       0   600    99.67% [ 98.8- 99.9]     0.00% [  0.0-  0.6]     0.33% [  0.1-  1.2]   verify:part_open 82.0%, tug:tug_glitch 17.7%
+unwetted  pad                       1   600    97.83% [ 96.3- 98.7]     2.00% [  1.1-  3.5]     0.17% [  0.0-  0.9]   verify:part_open 82.2%, tug:tug_glitch 15.7%, verify:unsure 2.0%
+unwetted  pad                       2   600    13.33% [ 10.8- 16.3]    85.83% [ 82.8- 88.4]     0.83% [  0.4-  1.9]   verify:unsure 85.8%, tug:tug_glitch 13.3%
+unwetted  pad                       4   600    11.83% [  9.5- 14.7]    86.83% [ 83.9- 89.3]     1.33% [  0.7-  2.6]   verify:unsure 86.8%, tug:tug_glitch 11.8%
+insulated pad                       0   600   100.00% [ 99.4-100.0]     0.00% [  0.0-  0.6]     0.00% [  0.0-  0.6]   joint:no_break 100.0%
+insulated pad                       2   600   100.00% [ 99.4-100.0]     0.00% [  0.0-  0.6]     0.00% [  0.0-  0.6]   joint:no_break 100.0%
+bridged   pad                       0   600    88.50% [ 85.7- 90.8]     0.00% [  0.0-  0.6]    11.50% [  9.2- 14.3]   shorts:short 59.2%, verify:part_short 29.3%
+bridged   pad                       1   600    90.00% [ 87.3- 92.2]     0.17% [  0.0-  0.9]     9.83% [  7.7- 12.5]   shorts:short 60.7%, verify:part_short 29.3%, verify:unsure 0.2%
+cold      pad                       0   600    63.83% [ 59.9- 67.6]     0.00% [  0.0-  0.6]    36.17% [ 32.4- 40.1]   tug:tug_glitch 63.8%
+cold      pad                       1   600    64.00% [ 60.1- 67.7]     0.67% [  0.3-  1.7]    35.33% [ 31.6- 39.2]   tug:tug_glitch 63.3%, verify:part_open 0.7%, verify:unsure 0.7%
+cold      pad                       2   600    60.17% [ 56.2- 64.0]     5.00% [  3.5-  7.0]    34.83% [ 31.1- 38.7]   tug:tug_glitch 60.2%, verify:unsure 5.0%
+cold      pad                       4   600    49.83% [ 45.8- 53.8]    22.17% [ 19.0- 25.7]    28.00% [ 24.6- 31.7]   tug:tug_glitch 49.8%, verify:unsure 22.2%
+For "good" FAIL is the false-reject rate. For the others PASS is the escape rate.
+
+WHAT IF (first part on the net, class pad)
+good      leak 100 uA pk through the iron (24 V minus not earthed)      FAIL   0.50% [  0.2-  1.5]   UNSURE   0.00% [  0.0-  0.6]   PASS  99.50% [ 98.5- 99.8]
+insulated same leak                                                     FAIL 100.00% [ 99.4-100.0]   UNSURE   0.00% [  0.0-  0.6]   PASS   0.00% [  0.0-  0.6]
+unwetted  job gives no CHK, or GND itself: part path cannot be read     FAIL   0.00% [  0.0-  0.6]   UNSURE 100.00% [ 99.4-100.0]   PASS   0.00% [  0.0-  0.6]
+cold      job gives no CHK                                              FAIL   0.00% [  0.0-  0.6]   UNSURE 100.00% [ 99.4-100.0]   PASS   0.00% [  0.0-  0.6]
+cold      joints weaker than assumed, median 0.4 N                      FAIL  91.50% [ 89.0- 93.5]   UNSURE   0.00% [  0.0-  0.6]   PASS   8.50% [  6.5- 11.0]
+cold      joints stronger than assumed, median 1.5 N                    FAIL  21.67% [ 18.6- 25.1]   UNSURE   0.00% [  0.0-  0.6]   PASS  78.33% [ 74.9- 81.4]
+cold      tug slips at 0.2 N (feeder not locked)                        FAIL   2.83% [  1.8-  4.5]   UNSURE   0.00% [  0.0-  0.6]   PASS  97.17% [ 95.5- 98.2]
+unwetted  half of unwetted pads touch electrically                      FAIL  98.83% [ 97.6- 99.4]   UNSURE   0.00% [  0.0-  0.6]   PASS   1.17% [  0.6-  2.4]
+good      servo spikes in 3 % of tugs                                   FAIL   2.17% [  1.3-  3.7]   UNSURE   0.00% [  0.0-  0.6]   PASS  97.83% [ 96.3- 98.7]
+good      enamel twice as slow, median 1.2 s                            FAIL   0.17% [  0.0-  0.9]   UNSURE   0.00% [  0.0-  0.6]   PASS  99.83% [ 99.1-100.0]
+cold      idler spring too soft, slips at 0.6 N                         FAIL  40.50% [ 36.6- 44.5]   UNSURE   0.00% [  0.0-  0.6]   PASS  59.50% [ 55.5- 63.4]
+
+COMMONED PADS (second GND pad of one module): enamel still whole when the iron lifts. Nothing electrical can see this afterwards.
+trusting breakthrough (no early-path rule)  10.00% [  7.1- 13.9]  mean contact 0.93 s, auto-detected 0.0%
+not flagged, early path detected by itself    0.00% [  0.0-  1.3]  mean contact 2.13 s, auto-detected 100.0%
+flagged by the compiler, default dwell         0.00% [  0.0-  1.3]  mean contact 2.12 s, auto-detected 0.0%
+flagged, dwell learned from 30 real joints     0.00% [  0.0-  1.3]  mean contact 2.13 s, auto-detected 0.0%
+
+ASSUMPTIONS
+  enamel_median_s = {'pad': 0.6, 'small': 0.6, 'big': 0.9, 'hole': 0.9}
+  enamel_log_sigma = 0.35
+  flicker_p = 0.2
+  flicker_ms = 50
+  is_log_sigma = 0.8
+  diode_is = 2.5e-14
+  old_dT = 4.0
+  new_dT = 12.0
+  tau_s = 12.0
+  tau_log_sigma = 0.3
+  drift_K = 0.3
+  mux_ohm = (55, 110)
+  leak_A = 1e-05
+  mains_err_hz = 0.2
+  jitter_ms = 0.5
+  ads_lsb_noise = 1.0
+  ads_offset_V = 2e-05
+  pico_noise_V = 0.002
+  pickup_V = 0.001
+  good_strength_N = (5.0, 0.35)
+  cold_strength_N = (0.7, 0.6)
+  touch_strength_N = (0.25, 0.6)
+  tug_N = (0.9, 0.05)
+  full_open_p = 0.6
+  touch_p = 0.15
+  servo_spike_p = 0.003
+  bridge_to_unwired_pad_p = 0.1
+  bridge_to_gnd_p = 0.3
+  tug: 0.8 to 1.0 N (idler spring) reached at the joint, 300 ms half sine; "cold" joints are electrically perfect until the tug opens them, so their detection rate is mostly these strength numbers
+  bridges are 5 mohm to 1 ohm; some go to a pad that has no wire (yet) and cannot be seen by the matrix
+  each fault class is simulated alone; no wrong part, damaged part, or operator error
+
+318 s

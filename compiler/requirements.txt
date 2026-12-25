@@ -1,0 +1,7 @@
+cadquery==2.8.0
+networkx==3.7
+numpy==2.5.3
+opencv-python-headless==5.1.0.95
+scipy==1.18.1
+shapely==2.2.0
+trimesh==5.2.6

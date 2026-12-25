@@ -1,0 +1,22 @@
+{
+ "name": "macro_pad",
+ "parts": 11,
+ "nets": 14,
+ "wires": 14,
+ "joints": 46,
+ "wire_m": 2.08,
+ "pegs": 53,
+ "pegs_used": 53,
+ "tray_cm3": 64.8,
+ "lid_cm3": 26.8,
+ "lid_rib_gaps_mm": [
+  17,
+  34,
+  31
+ ],
+ "weakest_foot": {
+  "tray": null,
+  "lid": 2.02
+ },
+ "lid_gap_mm": 0.38
+}

@@ -1,0 +1,80 @@
+PART PATH, posts F and R, volts between posts and current as the meter reports them (after the muxes)
+case                                   mux        0.1 mA range          1 mA range   decision   model-spice mV
+open (pad not wetted)                   70    3270.4mV    1.0uA    3292.3mV    1.0uA   open      
+open (pad not wetted)                  160    3270.3mV    1.0uA    3292.2mV    1.0uA   open      
+one part, ESD diode                     70     604.7mV  116.3uA     675.7mV 1106.8uA   diode     +0.70  +0.75
+one part, ESD diode                    160     604.5mV  115.4uA     673.0mV 1029.8uA   diode     +0.70  +0.75
+two parts, two diodes                   70     585.5mV  117.1uA     651.7mV 1117.0uA   diode     +0.68  +0.72
+two parts, two diodes                  160     585.3mV  116.2uA     649.4mV 1039.0uA   diode     +0.68  +0.72
+three parts                             70     574.5mV  117.6uA     639.0mV 1122.3uA   diode     
+three parts                            160     574.3mV  116.7uA     636.8mV 1044.0uA   diode     
+red LED                                 70    1647.4mV   71.2uA    1764.5mV  646.7uA   led       
+red LED                                160    1647.0mV   70.6uA    1760.6mV  602.6uA   led       
+short 0.05 ohm                          70       0.0mV  142.4uA       0.1mV 1392.4uA   short     
+short 0.05 ohm                         160       0.0mV  141.3uA       0.1mV 1294.1uA   short     
+short 10 ohm                            70       1.4mV  142.4uA      13.8mV 1386.5uA   short     
+short 10 ohm                           160       1.4mV  141.3uA      12.9mV 1289.0uA   short     
+leak 200 ohm                            70      28.2mV  141.2uA     256.4mV 1284.0uA   res       
+leak 200 ohm                           160      28.0mV  140.1uA     239.6mV 1200.0uA   res       
+330 ohm resistor                        70      46.3mV  140.4uA     402.7mV 1222.2uA   res       +0.05  +0.67
+330 ohm resistor                       160      45.9mV  139.4uA     377.5mV 1145.8uA   res       +0.05  +0.63
+10 kohm pull-up                         70     991.5mV   99.5uA    2662.0mV  267.4uA   res       
+10 kohm pull-up                        160     986.1mV   99.0uA    2623.7mV  263.6uA   res       
+bridge to a net with its own diode      70     604.7mV  116.3uA     675.8mV 1106.8uA   diode     
+bridge to a net with its own diode     160     604.5mV  115.4uA     673.1mV 1029.7uA   diode     
+step when an equal second / third part joins the net: 19.2 / 11.1 mV (pass limit 4 mV)
+
+SHORTS at 0.2 V
+case                                   mux  volts mV  current uA   ohms seen
+open (pad not wetted)                   70   194.13      -0.04         inf
+open (pad not wetted)                  160   194.12      -0.04         inf
+one part, ESD diode                     70   194.13      -0.04         inf
+one part, ESD diode                    160   194.12      -0.04         inf
+short 0.05 ohm                          70     0.01     160.33        0.05
+short 0.05 ohm                         160     0.01     139.59        0.05
+short 10 ohm                            70     1.59     159.02        9.99
+short 10 ohm                           160     1.38     138.60        9.99
+leak 200 ohm                            70    27.49     137.62      199.78
+leak 200 ohm                           160    24.39     122.06      199.80
+bridge to a net with its own diode      70   194.13      -0.04         inf
+bridge to a net with its own diode     160   194.12      -0.04         inf
+
+BREAKTHROUGH, comb post to tip, on minus off (threshold corresponds to 500 ohm)
+joint     leak pk   mains Hz  mux   dV mV    ohms seen   closed?   if sampled with the heater on, extra mV
+1g        0         50       70      0.00        1e+09   False       23.76
+1g        0         50.5     70      0.00        1e+09   False       23.76
+1g        10u       50       70      0.00        1e+09   False       15.58
+1g        10u       50.5     70     -0.62        1e+09   False       13.86
+1g        100u      50       70      0.00        1e+09   False      -57.93
+1g        100u      50.5     70     -6.22        1e+09   False      -75.16
+0.5       0         50       70     89.91        92.22   True        12.69
+0.5       0         50.5     70     89.91        92.22   True        12.69
+0.5       10u       50       70     89.91        92.21   True         8.32
+0.5       10u       50.5     70     89.58        100.2   True         7.40
+0.5       100u      50       70     89.92        92.11   True       -31.05
+0.5       100u      50.5     70     86.59        175.1   True       -40.24
+200       0         50       70     82.25        293.7   True        13.64
+200       0         50.5     70     82.25        293.7   True        13.64
+200       10u       50       70     82.25        293.7   True         8.94
+200       10u       50.5     70     81.89          304   True         7.95
+200       100u      50       70     82.25        293.6   True       -33.35
+200       100u      50.5     70     78.68        400.9   True       -43.23
+1000      0         50       70     61.30         1102   False       16.22
+1000      0         50.5     70     61.30         1102   False       16.22
+1000      10u       50       70     61.30         1102   False       10.63
+1000      10u       50.5     70     60.87         1124   False        9.46
+1000      100u      50       70     61.30         1102   False      -39.63
+1000      100u      50.5     70     57.05         1338   False      -51.38
+1g        10u       50       160     0.00        1e+09   False       15.58
+0.5       10u       50       160    86.29        183.1   True         8.61
+
+CLAMPS
+v(sn) = 3.834877e+00
+i(vdd) = 2.429799e-04
+i(vp) = -2.44261e-04
+ROW rf=1meg sleeve_V=0.0239558 amps=2.3976E-05
+ROW rf=10k sleeve_V=0.560197 amps=0.00234398
+ROW rf=100 sleeve_V=0.803835 amps=0.231962
+ROW rf=2 sleeve_V=1.21853 amps=11.3907
+
+spice checks failed: 0

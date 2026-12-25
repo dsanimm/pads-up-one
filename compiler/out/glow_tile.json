@@ -1,0 +1,21 @@
+{
+ "name": "glow_tile",
+ "parts": 11,
+ "nets": 14,
+ "wires": 14,
+ "joints": 56,
+ "wire_m": 2.55,
+ "pegs": 52,
+ "pegs_used": 52,
+ "tray_cm3": 64.8,
+ "lid_cm3": 23.2,
+ "lid_rib_gaps_mm": [
+  28,
+  30
+ ],
+ "weakest_foot": {
+  "tray": null,
+  "lid": 2.02
+ },
+ "lid_gap_mm": 0.38
+}

@@ -1,0 +1,102 @@
+id,item,qty,unit_usd,ext_usd,tier,seller,url,price_status,note
+D01,Donor printer: Creality Ender-3 V3 SE (220x220 bed),1,169.00,169.00,B,MatterHackers,https://www.matterhackers.com/store/l/creality-ender-3-v3-se-3d-printer/sk/M5EYNWU0,seen,"Sale to 31 Dec 2026, list 199. No stock Klipper: flash it by hand (community config). Measure uprights before buying anything else"
+D02,Donor printer: Sovol SV06 ACE (Klipper host built in),1,239.00,239.00,C,Sovol,https://sovol3d.com/products/sovol-sv06-ace,seen,"Sale, list 299. Uprights and nozzle offset not verified against SPEC section 2"
+D03,Raspberry Pi Zero 2 W (Klipper host),1,17.25,17.25,B,SparkFun,https://www.sparkfun.com/raspberry-pi-zero-2-w.html,seen,OUT OF STOCK at SparkFun; The Pi Hut showed stock at GBP 14.40. 512 MB: run the compiler and heavy vision on a PC. Fallback X03
+D04,microSD card 32 GB,1,6.00,6.00,B,,,estimate,
+D05,USB OTG lead for the Pi Zero,1,3.00,3.00,B,,,estimate,
+D06,"Textured PEI spring steel sheet with magnet, 220-235 size",1,20.15,20.15,B,BIQU,https://biqu.equipment/products/3d-printer-parts-spring-steel-sheet-pei-flex-magnetic-sticker-120x120-220x220-235x235-310x310mm-for-ender-3-cr10-heat-bed,seen,Ejection by bed ram needs textured PEI. Price per size not confirmed. A and C assume the printer already has one: check
+M01,"2040 extrusion, 5 x 1000 mm (beam 620 + 4 enclosure members)",1,42.99,42.99,ABC,Home Depot (SKYSHALO),https://www.homedepot.com/p/SKYSHALO-5-Pieces-39-4-in-T-Slot-2040-Aluminum-Extrusion-Profile-European-Standard-Anodized-Linear-Rail-High-Strength-Extruded-2040OBLXCDG59PS29001V0-S403/335665044,seen,Cheaper per piece than one 1 m bar at 22.00
+M02,MGN12 rail 600 mm with two MGN12H blocks,1,44.00,44.00,ABC,RobotDigg (AliExpress),https://www.aliexpress.com/i/32932716217.html,seen,"MGN12-2H-600, exactly the spec"
+M03,"NEMA17 motor for X2, 42 Ncm 1.5 A",1,4.71,4.71,ABC,StepperOnline,https://www.omc-stepperonline.com/e-series-nema-17-bipolar-42ncm-59-49oz-in-1-5a-42x42x38mm-4-wires-w-1m-cable-connector-17he15-1504s,seen,Shipping can exceed the price. X1 reuses the donor X motor
+M04,"GT2 6 mm belt 5 m, 4 pulleys, 4 idlers, tensioners",1,14.99,14.99,ABC,KeeYees (Amazon),https://www.amazon.ca/KeeYees-Timing-Tensioner-Torsion-Printer/dp/B07JKT5BZQ,seen,Both X belts. Seller page and price link is weak
+M05,"Z-carriage plates, 6 mm aluminium, cut and drilled",2,6.00,12.00,ABC,,,estimate,Carry the beam in front of the uprights
+M06,"Microswitch endstops (X1, X2, turntable home)",3,0.50,1.50,ABC,,,estimate,
+M07,"PETG 1 kg for machine parts, turntable, bins, gears",2,23.99,47.98,ABC,Newegg (Overture),https://www.newegg.com/OVERTURE-Filament/BrandSubCat/ID-224363-3267,seen,About 1.5 kg used (est); the rest is first product stock
+M08,"Bearings for turntable and head pivots, dowel pins",1,6.00,6.00,ABC,,,estimate,
+M09,"Fastener kit M3/M4/M5, T-nuts, heat-set inserts",1,15.00,15.00,ABC,,,estimate,
+M10,"Drag chain or loom, flexible cable to the head",1,10.00,10.00,ABC,,,estimate,
+M11,"Ejection slats, skirt, gate hinge",1,6.00,6.00,ABC,,,estimate,
+M12,Magnets 6x3 mm for the bit dock,1,5.00,5.00,ABC,,,estimate,
+M13,Brass wool wiper,1,4.00,4.00,ABC,,,estimate,
+H01,"T12 BC2 cartridge (one fitted, one spare)",2,3.80,7.60,ABC,Quecoo,https://www.quecoo.com/collections/soldering-iron-tips?page=2,seen,Clone. Resistance and thermocouple curve vary: calibrate each
+H02,"T12 socket, isolated sleeve contact, heat shield",1,8.00,8.00,ABC,,,estimate,
+H03,"Tungsten carbide wire nozzle, about 0.5 mm bore",1,13.77,13.77,ABC,AliExpress,https://www.aliexpress.us/item/3256804286826323.html,seen,"W0505 cone type; bore is inferred from the code, confirm before ordering"
+H04,"Rigid 0.6 mm solder guide (blunt stainless needles, pack)",1,3.00,3.00,ABC,,,estimate,
+H05,"28BYJ-48 geared motors, 5 sets",1,13.99,13.99,ABC,Elegoo,https://us.elegoo.com/collections/elegoo-ads-except-giga/products/elegoo-uln2003-5v-stepper-motor-uln2003-driver-board,seen,"Turntable, wire feed, solder feed, pick rotation (A, B), one spare. Rewire to bipolar for step/dir modules"
+H06,"9 g servos, plastic gear SG90, 10 pack",1,15.99,15.99,AB,toytooth.com (Hosyond),https://toytooth.com/products/hosyond-10-pack-servo-motors-sg90-9g-micro-servo-for-rc-robot-helicopter-airplane-boat-remote-control-toys-servo-for-arduino-pr,seen,"7 used: iron, needle, needle rock, idler, blade, pick, reject gate"
+H07,"9 g servos, metal gear MG90S, 10 pack",1,27.33,27.33,C,Amazon,https://www.amazon.com/Motor-Metal-Helicopter-Servos-Arduino-Project/dp/B0DFXY714F,seen,Replaces H06; survives hard stops better
+H08,Tool slides: 3 mm ground rods and bronze bushings,1,10.00,10.00,AB,,,estimate,"Three slides, side-biased by springs"
+H09,MGN7 rail with block for iron and needle,2,6.41,12.82,C,Alibaba,https://www.alibaba.com/product-introduction/cnc-linear-rail-MGN-7C-MGN_60762038935.html,seen,Length not stated in the listing. A US seller asked 20.99 for a 150 mm one
+H10,Pick slide rods and bushings,1,4.00,4.00,C,,,estimate,
+H11,"Spring assortment (tool-up springs, 0.3-0.5 N tip spring, brushes)",1,5.00,5.00,ABC,,,estimate,
+H12,N08-size pick bit made from a blunt needle on a magnet,1,2.00,2.00,AB,,,estimate,
+H13,"CP40 holder with N08, N14, N24, N40, N045, N75 nozzles",1,26.69,26.69,C,AliExpress,https://www.aliexpress.com/item/1005009313011066.html,seen,Replaces H12. One user reported loose threads
+H14,"20 mm silicone bellows cups, 4 pack",1,12.71,12.71,ABC,eBay,https://www.ebay.com/itm/235825575942,seen,One used
+H15,10 mm bellows cup,1,5.00,5.00,ABC,,,estimate,Branded SMC cups start near GBP 5.80 each in packs of 5
+H16,Hollow-shaft NEMA11 for pick rotation,1,15.93,15.93,C,StepperOnline,https://www.omc-stepperonline.com/dual-shaft-nema-11-hollow-shaft-stepper-motor-bipolar-6ncm-8-5oz-in-1-0a-28x28x32mm-11hs13-1004h,seen,"Replaces the geared motor on the pick; no backlash, about 110 g"
+H17,"5 V vacuum pump, 370 size",1,5.50,5.50,ABC,DFRobot,https://www.dfrobot.com/product-2374.html,seen,
+H18,"3-way air valve, 6 V",1,2.95,2.95,ABC,Adafruit,https://www.adafruit.com/product/4663,seen,
+H19,"Vacuum sensor module HX710B, 0-40 kPa",1,0.99,0.99,ABC,AliExpress,https://www.aliexpress.com/item/1005010325493848.html,seen,"Rated for pressure, not vacuum: good enough for part held / not held, prove on the bench"
+H20,"Silicone tube, fittings, rotary air joint",1,6.00,6.00,ABC,,,estimate,
+H21,5 MP USB camera OV5640,1,14.19,14.19,AB,eBay,https://www.ebay.com/itm/175735113307,seen,Fixed and autofocus sold on one page; lock the focus
+H22,"5 MP USB camera, Arducam, documented",1,34.99,34.99,C,Arducam,https://www.arducam.com/?p=95058,seen,Replaces H21
+H23,LED ring 16 x WS2812,1,1.77,1.77,ABC,eBay,https://www.ebay.com/itm/401088269614,seen,
+H24,Razor blades 100 pack (snip and tail knife),1,6.35,6.35,ABC,Walmart,https://www.walmart.com/ip/Derby-Professional-Single-Edge-Razor-Blades-100-Count/112019152,seen,
+H25,"Wire spool hub: brass stud, brush, felt brake",1,3.00,3.00,ABC,,,estimate,
+E01,Raspberry Pi Pico for M and J boards,2,4.00,8.00,ABC,Chicago Electronic Distributors,https://chicagodist.com/collections/raspberry-pi-pico,seen,The third Pico is S07
+E02,"A4988 step/dir modules, 5 pack",1,6.89,6.89,ABC,eBay (StepperOnline),https://www.ebay.com/p/2211129659,seen,"Five needed: X2, rotation, wire, solder, turntable. No spare; undated listing"
+E03,"24 V to 5 V 5 A converter (servos, pump, lights)",1,8.29,8.29,ABC,Newegg,https://www.newegg.com/p/2B7-003A-00010,seen,
+E04,Logic-level MOSFET IRLZ44N,6,0.393,2.36,ABC,LCSC,https://www.lcsc.com/datasheet/lcsc_datasheet_2211291730_Tokmas-IRLZ44NPBF_C5292074.pdf,seen,"Iron, pump, valve, lights, two spare"
+E05,T12 thermocouple amplifier parts,1,3.00,3.00,ABC,,,estimate,The T12 sensor is not type K; use an op-amp and the ADC
+E06,ADS1115 16-bit ADC module,1,2.59,2.59,ABC,eBay,https://www.ebay.com/itm/401596125459,seen,Seller shipping 3.20 extra
+E07,INA219 current sensor module,1,3.29,3.29,ABC,eBay,https://www.ebay.com/itm/132482003646,seen,
+E08,CD74HC4067 16-way switch modules,6,1.69,10.14,ABC,eBay,https://www.ebay.com/itm/385673233912,seen,"32 posts x 3 buses (TX, RX, BOOT together; force and sense otherwise). Seller shipping 3.00 on one, more unknown"
+E09,"Meter and product power parts: P-FET, clamps, resistors",1,6.00,6.00,ABC,,,estimate,Product power needs FETs: the 4067 cannot carry 0.5 A
+E10,"Test comb and coupon boards, 5 pcs 2-layer, up to 100x100",1,2.00,2.00,ABC,JLCPCB,https://jlcpcb.com/features/pcb-prototyping-promotion,seen,16x100 mm combs panelled with coupons; 32 posts at 3.0 pitch need 93 mm. One offer per order. JLCPCB changed FR4 prices in Aug 2026 and freight is extra: check the quote
+E11,"32-way ribbon, headers, spring clip for the comb",1,6.00,6.00,ABC,,,estimate,
+E12,"Perfboard, connectors, wire, sleeving for three boards",1,12.00,12.00,ABC,,,estimate,
+E13,"Powered USB hub (3 Picos, donor board, camera)",1,10.00,10.00,ABC,,,estimate,
+E14,USB leads,4,2.00,8.00,ABC,,,estimate,
+S01,"Contactor 2-pole NO 25 A, 24 V coil, Finder 22.32",1,30.27,30.27,ABC,Standard Electric Supply,https://standardelectricsupply.com/FINDER-223200241320-Contactors,seen,Breaks live and neutral
+S02,"E-stop in a box, latching, 1NC",1,12.59,12.59,ABC,Baomain,https://baomain.com/products/baomain-660v-10a-industrial-push-button-switch-with-box-momentary-1no-or-emergency-stop-1nc-twist-to-reset-weatherproof-ul-ce-tuv-certified,seen,
+S03,"Manual restart button, momentary NO",1,3.00,3.00,ABC,,,estimate,
+S04,Seal-in relay 24 V DPDT with socket,1,15.00,15.00,ABC,eBay (Omron MY2N-J),https://www.ebay.com/p/1330622368,seen,"The contactor uses both poles for mains, so the latch needs its own contact"
+S05,"Door switch, positive opening, 1NO/1NC",2,14.50,29.00,ABC,AutomationDirect,https://cdn.automationdirect.com/static/specs/aamplungermetal.pdf,seen,AAM2F11Z11. Harder-to-defeat tongue type IDIS-1 is 26.00 plus key
+S06,"Smoke alarm, photoelectric, mains with battery, BRK 7010B",1,29.99,29.99,ABC,Hammond Hardware,https://www.hammondhardware.com/p/first-alert-plug-in-photoelectric-smoke-alarm-with-battery-back-up-029054112019,seen,120 V part. Elsewhere use a 230 V photoelectric alarm with a relay base
+S07,Smoke alarm relay BRK RM4,1,18.03,18.03,ABC,1000Bulbs,https://1000bulbs.com/product/54505/BRK-RM4.html,seen,120 V part; its manual lists 7010B. It needs mains to act: use the contact that opens on alarm and feed it from the same outlet as S13
+S08,Raspberry Pi Pico for the S board,1,4.00,4.00,ABC,Chicago Electronic Distributors,https://chicagodist.com/collections/raspberry-pi-pico,seen,
+S09,"S board parts: own 5 V converter, relay drivers, opto inputs",1,6.00,6.00,ABC,,,estimate,
+S10,"MAX31855 type K amplifier (iron sleeve, hotend)",2,3.99,7.98,ABC,eBay,https://ebay.com/itm/172480318084,seen,
+S11,"Type K thermocouples, thin, glass-sleeved",2,3.00,6.00,ABC,,,estimate,
+S12,"Heater rail DC relay, 24 V coil, 30 A NO",1,16.80,16.80,ABC,DigiKey (Kacon),https://azcus.digikey.com/en/products/detail/kacon/730-1TR-24VDC/13182592,seen,Confirm its DC contact rating covers bed + hotend + iron; seller quoted 9.99 shipping
+S13,"Always-on 24 V 0.63 A supply for the safety loop, HDR-15-24",1,12.81,12.81,ABC,Future Electronics,https://www.futureelectronics.com/p/1080425,seen,"Not in SPEC, but the coil and S board must have power before the main supply does. Backordered"
+S14,Airflow (differential pressure) switch 20-200 Pa,1,13.49,13.49,ABC,Walmart marketplace,https://www.walmart.com/c/kp/pressure-switch-differential,seen,Gates the iron
+S15,4 inch inline duct fan with 8 ft duct,1,40.15,40.15,ABC,Zoro (iPower),https://www.zoro.com/ipower-4-inch-195-cfm-inline-duct-ventilation-fanlight-plastic-shell-4-inch-8-feet-ducting-glfanxinlinelite4d8c/i/G305939200,seen,195 CFM is the seller's figure. Check supply voltage
+S16,"Backdraft damper 4 inch, steel",1,15.62,15.62,ABC,Home Depot,https://www.homedepot.com/p/4-in-Steel-Backdraft-Damper-BD-4/302203278,seen,
+S17,"Tip duct hose, branch, window vent plate",1,14.00,14.00,ABC,,,estimate,
+S18,"RCD / GFCI adapter 15 A, manual reset",1,25.94,25.94,ABC,Home Depot (ELEGRP),https://homedepot.com/p/ELEGRP-15-AMP-Single-Outlet-GFCI-Adapter-3-Prong-Grounded-GFCI-Adapter-Plug-for-Indoor-Use-with-Manual-Reset-Yellow-G20AM-5-15P/321287354,seen,
+S19,"Fused mains inlets, 5 pack",1,15.49,15.49,ABC,Newegg,https://www.newegg.com/p/1ET-0002-00F89,seen,"One used. 5 A fuses supplied; a fast fuse may blow on inrush, fit slow-blow"
+S20,"Closed metal mains box, DIN rail, terminals, glands",1,18.00,18.00,ABC,,,estimate,
+S21,"Earth bonding leads and lugs, 24 V negative to earth",1,4.00,4.00,ABC,,,estimate,
+S22,"DC fuses for heater rail and iron, holders",1,4.00,4.00,ABC,,,estimate,
+S23,Thermal cut-off 133 C one-shot (minimum 3),3,0.68,2.04,ABC,TME,https://www.tme.com/mx/en/details/tz-d-133/thermal-fuses/proffuse/,seen,"Under the bed. From the review, not named in SPEC rev B"
+S24,"Enclosure frame: 2040 extrusion, 5 x 1000 mm",1,42.99,42.99,ABC,Home Depot (SKYSHALO),https://www.homedepot.com/p/SKYSHALO-5-Pieces-39-4-in-T-Slot-2040-Aluminum-Extrusion-Profile-European-Standard-Anodized-Linear-Rail-High-Strength-Extruded-2040OBLXCDG59PS29001V0-S403/335665044,seen,With 4 bars from M01: 4 uprights and a top ring around 760x740x620 inside
+S25,"Cement board 1/4 in, 3x5 ft, walls, roof, floor, doors",3,12.46,37.38,ABC,Home Depot (HardieBacker),https://www.homedepot.com/p/James-Hardie-Hardie-Backer-1-4-in-x-3-ft-x-5-ft-Cement-Backer-Board-220022/100183556,seen,"Two panels per sheet, six panels"
+S26,"Galvanised steel lining, 20 in x 25 ft roll",1,57.70,57.70,ABC,Home Depot,https://www.homedepot.com/p/20-in-x-25-ft-Galvanized-Steel-Roll-Valley-Flashing-70520/203576447,seen,3.9 m2 for 3.0 m2 of wall. Another capture showed 69.41
+S27,"Hinges, latches, corner brackets, seal tape",1,18.00,18.00,ABC,,,estimate,
+S28,Small polycarbonate window,1,8.00,8.00,ABC,,,estimate,
+S29,"Metal purge cup, lidded steel bin for cells",1,12.00,12.00,ABC,,,estimate,
+S30,PTFE tube so the filament spool stays outside,1,4.00,4.00,ABC,,,estimate,
+K01,"0.2 mm polyurethane wire, 100 m",1,8.19,8.19,AB,eBay,https://www.ebay.com/itm/356939512049,seen,QA type; check it solders on the coupon
+K02,"0.2 mm 2UEW/155 wire, 100 g (about 350 m)",1,19.91,19.91,C,eBay,https://www.ebay.com/itm/167158377246,seen,Only listing that names the exact grade; price may be for another diameter
+K03,"0.4 mm cored Sn-Cu(-Ni) solder, 100 g",1,12.00,12.00,ABC,,,estimate,No priced 0.4 mm hobby spool found. 0.6 mm Sn-Cu was 8.99; true SN100C 0.38 mm was 62.74 (X05)
+X01,"Sovol SV07 (Klipper built in), marketplace",1,179.99,179.99,ALT,Walmart marketplace,https://www.walmart.com/ip/3104041712,seen,Conflicting: other captures say 199.54 and out of stock; Amazon unavailable; one database says discontinued
+X02,"Sovol SV07, maker's store",1,189.00,189.00,ALT,Sovol,https://sovol3d.com/products/sovol-sv07-klipper-direct-drive-3d-printer-print-speed-250mm-s,seen,Sale price; stock not confirmed
+X03,Raspberry Pi 4 1 GB,1,45.00,45.00,ALT,SparkFun,https://www.sparkfun.com/raspberry-pi-4-model-b-1gb.html,seen,Shown in stock; fallback for D03
+X04,"Galvanised sheet 24x36 in, floor only",1,19.98,19.98,ALT,Home Depot,https://www.homedepot.com/p/Master-Flow-24-in-x-36-in-Galvanized-Steel-Flat-Sheet-GFS24X361P/202191776,seen,See cost cut 2
+X05,"AIM SN100C cored solder 0.015 in, 1/2 lb",1,62.74,62.74,ALT,TestEquity,https://www.testequity.com/brand/AIM-Solder/category/All/477-690-15063,seen,Exact alloy; which product page carries the price is not certain
+X06,Soft enclosure tent 700x750x900,1,58.99,58.99,ALT,Walmart (Creality),https://www.walmart.com/ip/5299610044,seen,Rejected: see md
+X10,"LumenPnP v4 pick-and-place, base machine",1,1995.00,1995.00,ALT,Opulo,https://www.opulo.io/products/lumenpnp,seen,Supply and nozzle tips are listed only in the Basic Package; no feeders
+X11,LumenPnP v4 Basic Package,1,2450.00,2450.00,ALT,Opulo,https://www.opulo.io/pages/packages,seen,"Adds supply, nozzle tips, plates; feeders about 95 each extra"
+X12,"Desktop 4-axis soldering robot, lowest wholesale price seen",1,2280.00,2280.00,ALT,Tradewheel supplier,https://www.tradewheel.com/p/desktop-automatic-4-axis-dip-soldering-2320945/,seen,"FOB 2280-3180, volume price, dip type. An Alibaba sample was 6800"
+X13,NeoDen YY1 pick-and-place,1,2899.00,2899.00,ALT,NeoDen,https://smtneoden.com/neoden-yy1-pick-and-place-machine-product/,seen,

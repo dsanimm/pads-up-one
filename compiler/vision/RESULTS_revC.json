@@ -1,0 +1,173 @@
+[
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 0,
+  "width": 1920,
+  "ok": true,
+  "rms_px": 0.6,
+  "error_mm": 0.049
+ },
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 1,
+  "width": 1280,
+  "ok": true,
+  "rms_px": 0.49,
+  "error_mm": 0.011
+ },
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 2,
+  "width": 1920,
+  "ok": true,
+  "rms_px": 0.59,
+  "error_mm": 0.01
+ },
+ {
+  "what": "calibrate",
+  "split": "held",
+  "camera": 3,
+  "width": 1280,
+  "ok": true,
+  "rms_px": 0.44,
+  "error_mm": 0.009
+ },
+ {
+  "split": "held",
+  "what": "part",
+  "n": 80,
+  "should_accept": 37,
+  "false_refusal": 0,
+  "should_refuse": 41,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 2,
+  "by": {
+   "missing": {
+    "right": 28
+   },
+   "good": {
+    "right": 37
+   },
+   "wrong_part": {
+    "right": 9
+   },
+   "lookalike": {
+    "lookalike": 2
+   },
+   "too_far": {
+    "right": 2
+   },
+   "turned": {
+    "right": 2
+   }
+  },
+  "err_n": 37,
+  "err_median": 0.0374,
+  "err_p99": 0.1239,
+  "err_max": 0.1246,
+  "cpu_ms_per_picture": 129,
+  "cpu_ms_worst": 686,
+  "pictures": 1,
+  "cpu_ms_per_look": 133,
+  "cpu_ms_per_look_worst": 686,
+  "wrong": []
+ },
+ {
+  "split": "held",
+  "what": "tray",
+  "n": 24,
+  "should_accept": 10,
+  "false_refusal": 2,
+  "should_refuse": 14,
+  "false_accept": 1,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 8,
+    "false_refusal": 2
+   },
+   "missing_peg": {
+    "right": 5
+   },
+   "blocked_pocket": {
+    "right": 3
+   },
+   "stray": {
+    "false_accept": 1,
+    "right": 1
+   },
+   "string": {
+    "right": 4
+   }
+  },
+  "err_n": 0,
+  "err_median": null,
+  "err_p99": null,
+  "err_max": null,
+  "cpu_ms_per_picture": 245,
+  "cpu_ms_worst": 335,
+  "pictures": 6,
+  "cpu_ms_per_look": 1553,
+  "cpu_ms_per_look_worst": 2032,
+  "wrong": [
+   [
+    6004,
+    "false_accept",
+    "stray",
+    ""
+   ],
+   [
+    6018,
+    "false_refusal",
+    "good",
+    "string at x 36.5 y 29.3"
+   ],
+   [
+    6020,
+    "false_refusal",
+    "good",
+    "string at x 37.4 y 60.7"
+   ]
+  ]
+ },
+ {
+  "split": "held",
+  "what": "wire",
+  "n": 40,
+  "should_accept": 25,
+  "false_refusal": 0,
+  "should_refuse": 15,
+  "false_accept": 0,
+  "grey": 0,
+  "lookalike": 0,
+  "by": {
+   "good": {
+    "right": 25
+   },
+   "wrong_side": {
+    "right": 7
+   },
+   "absent": {
+    "right": 6
+   },
+   "off_pad": {
+    "right": 2
+   }
+  },
+  "err_n": 25,
+  "err_median": 0.04,
+  "err_p99": 0.0781,
+  "err_max": 0.0808,
+  "cpu_ms_per_picture": 109,
+  "cpu_ms_worst": 290,
+  "pictures": 3,
+  "cpu_ms_per_look": 307,
+  "cpu_ms_per_look_worst": 1436,
+  "wrong": []
+ }
+]

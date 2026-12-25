@@ -1,0 +1,71 @@
+; Heights and places with every calibration offset different from zero (see run_batch.sh): b_dx 0.5, b_dy -0.25, b_dz 0.1, babystep 0.05.
+; CHECK: position of the carriage. AT = bed X under the tool in use, "table" = no mesh, "half" = middle of the change-over
+TABLE_IS_LOW
+G28
+G90
+BED_MESH_PROFILE LOAD=default
+SET_GCODE_OFFSET Z=0.05
+G0 X60 Y50 Z7 F6000
+; CHECK deck_printed_here X 60 Y 50 Z 7.05 AT 60
+GET_POSITION
+ASSEMBLY_BEGIN PRODUCT=mini W=60 D=60 H=17
+COMB_CHECK
+G0 X60 Y50 Z40 F6000
+TOOL_DOWN TOOL=needle
+G0 Z7
+; CHECK needle_same_place X 60.5 Y 49.75 Z 13.15 AT 60
+GET_POSITION
+G0 Z20
+G0 X200 Y150
+G0 Z7.4
+; CHECK needle_other_corner X 200.5 Y 149.75 Z 13.55 AT 200
+GET_POSITION
+G0 Z20
+G0 X230 Y74
+G0 Z0.4
+; CHECK comb_edge_of_mesh X 230.5 Y 73.75 Z 6.55 AT 230
+GET_POSITION
+G0 Z40
+TOOL_UP TOOL=needle
+G0 X160 Y100
+TOOL_DOWN TOOL=pick
+G0 Z8
+; CHECK pick_looks_30_left X 160.5 Y 99.75 Z 14.15 AT 130
+GET_POSITION
+PRESS FORCE=5
+; CHECK after_press X 160.5 Y 99.75 Z 14.15 AT 130
+GET_POSITION
+PAUSE
+RESUME
+; CHECK after_pause_with_pick X 160.5 Y 99.75 Z 14.15 AT 130
+GET_POSITION
+G0 Z40
+G0 X372 Y20
+G0 Z6
+; CHECK table_bed_forward X 372.5 Y 19.75 Z 12.15 AT table
+GET_POSITION
+G0 Z40
+G0 X372 Y200
+G0 Z6
+; CHECK table_bed_back X 372.5 Y 199.75 Z 12.15 AT table
+GET_POSITION
+G0 Z40
+G0 X300 Y100
+; CHECK change_over X 300.5 Y 99.75 Z 46.15 AT half
+GET_POSITION
+TOOL_UP TOOL=pick
+G0 X160 Y100 Z8
+; CHECK iron_again X 160.5 Y 99.75 Z 14.15 AT 160
+GET_POSITION
+G0 Z40
+LOOK WHAT=part REF=U1
+ALIGN REF=U1 DX=10 DY=0
+G0 X160 Y100 Z8
+; CHECK aligned X 160.65 Y 99.77 Z 14.15 AT 160.15
+GET_POSITION
+ALIGN REF=NONE
+G0 Z40
+ASSEMBLY_END
+G0 X60 Y50 Z7 F6000
+; CHECK print_carriage_as_before X 60 Y 50 Z 7.05 AT 60
+GET_POSITION
