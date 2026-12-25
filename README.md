@@ -4,11 +4,14 @@ A design for a desktop machine that prints a case, places modules in it, wires a
 
 **Nothing here has been built.** Everything was checked by calculation and simulation only. Do the one-day bench test in `docs/BENCH_PLAN.md` before you buy machine parts. It costs under 80 USD and can end the project.
 
+![Infographic: the machine, its eight steps, three sample products, cost, safety, simulated results and open risks](docs/infographic.png)
+
 ## What is in here
 
 | Folder | Contents |
 |---|---|
 | `docs/BENCH_PLAN.md` | What to test first, with pass and stop limits. Start here |
+| `docs/infographic.png` | One-page overview |
 | `docs/SPEC.md`, `docs/REVC.md` | The machine, and the full wiring rules |
 | `docs/JOB_FORMAT.md` | The commands in an assembly job |
 | `bom/` | Priced parts list (`bom.md` to read, `bom.csv` to use), cost cuts, consumables, `safety_chain.md` with wiring and 16 fault tests |

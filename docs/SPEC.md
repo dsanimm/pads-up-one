@@ -71,7 +71,7 @@ Metal lining, metal purge cup, spool outside. Lithium cells: attended step only.
 ## 4. Product rules (the compiler enforces all of these)
 | Rule | Value |
 |---|---|
-| Footprint | up to 100 x 174 (tray + lid on one plate; the bed travel sets the limit) |
+| Footprint | tray up to 100 x 174 outside; the lid prints beside it on the same plate, 2.3 larger on every side (the bed width and travel set the limits) |
 | Tray | deck (pad plane) at Z = 7.0 above the front face; walls up to 8.0 above deck; nothing placed before wiring stands more than 8 above deck |
 | Lid | deep lid printed open side DOWN, ceiling bridged between ribs at most 35 apart. Ribs 1.7 thick bridge at most 40 between feet; a foot has width squared x length of at least 17 mm3; outer rib ends start above the tray walls, where the lid wall carries them; walls between cells carry the lid over batteries. Every tray and lid is checked layer by layer: nothing may start in mid-air, and every loose piece needs 1.5 times the grip it uses (padsup/printcheck.py). Total product height up to 45 |
 | Pad exits | wires leave pads in +X or -X: pad rows run along Y. Exception: isolated pads with 6 mm clear on one X side |
